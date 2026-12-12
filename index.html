@@ -151,7 +151,7 @@ body.wk .amb{background:radial-gradient(120% 60% at 50% -10%,rgba(40,50,140,.2),
 .vbtn{margin-top:12px;width:100%;height:48px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .g button.rg{box-shadow:inset 0 0 0 2px var(--acc)!important}
 /* TACTICAL: dark graphite, one steel-blue accent */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d10;--s1:#14171c;--s2:#1d2128;--t1:#e8eaed;--t2:#9aa1ab;--t3:#646b75;--line:rgba(255,255,255,.07);--acc:#4a8ee6;--blue:#2f6fca}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d10;--s1:#14171c;--s2:#1d2128;--t1:#e8eaed;--t2:#9aa1ab;--t3:#7f8690;--line:rgba(255,255,255,.07);--acc:#4a8ee6;--blue:#2f6fca}
 body{background:#0b0d10}
 .amb{background:radial-gradient(120% 50% at 50% -10%,rgba(47,111,202,.12),transparent 60%)!important}
 .av{background:var(--blue)!important}
@@ -332,9 +332,9 @@ h1 span{display:block;font-size:17px;color:var(--t2);font-weight:500;letter-spac
 .leave{display:flex;align-items:center;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--t2)}
 .leave b{color:var(--t1);font-weight:500}
 .leave .now{color:var(--acc);font-weight:500}
-.trav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.trav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
 .stp{display:flex;align-items:center;gap:8px}
-.stp button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--s1);display:grid;place-items:center}
+.stp button{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--s1);display:grid;place-items:center}
 .stp b{min-width:64px;text-align:center;font-weight:500;white-space:nowrap}
 </style>
 <section class="box clockbox" aria-label="המשמרת הבאה">
@@ -362,7 +362,7 @@ h1 span{display:block;font-size:17px;color:var(--t2);font-weight:500;letter-spac
 .wx.rainy{background:linear-gradient(180deg,#3d4b63 0%,#56667f 50%,#6f7f97 100%)}
 .wxsky{position:absolute;inset:0;pointer-events:none}#wxst{width:100%;height:100%}.wx.day #wxst{opacity:0}
 .wxtabs{position:relative;display:flex;gap:6px;justify-content:center}
-.wxtabs button{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:500;backdrop-filter:blur(10px)}
+.wxtabs button{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:500;backdrop-filter:blur(10px)}
 .wxtabs button svg{width:14px;height:14px;fill:#fff}
 .wxtabs button[aria-pressed=true]{background:rgba(255,255,255,.3)}
 .wxhead{position:relative;text-align:center;padding:16px 0 20px}
@@ -705,7 +705,7 @@ function hdr(){const hr=new Date().getHours(),g=hr<5?'לילה טוב':hr<12?'ב
   const wd=WXD.W;$('hgS').innerHTML=g+(wd?' · <bdi>'+Math.round(wd.current.temperature_2m)+'°</bdi> בעופר':' · כלא עופר');$('avL').textContent=SHIFT+'׳';const t=today(),k=key(t),tm=key(add(t,1)),now=new Date();let m;
   if(t<Y0){const f=list()[0];m=f?'המשמרת הראשונה: <em>'+parse(f).getDate()+'.'+(parse(f).getMonth()+1)+'</em>':'הסידור מתחיל ב-2027'}
   else if(isW(k))m=now<at(k)?'היום משמרת · <em>09:30</em>':'במשמרת עכשיו. <em>כוח</em>';
-  else if(isW(tm))m='היום חופש · מחר <em>09:30</em>';else m='היום ומחר <em>חופש</em>';$('hgB').innerHTML=m}
+  else if(add(t,1)>Y1)m='הסידור של 2027 <em>הסתיים</em>';else if(isW(tm))m='היום חופש · מחר <em>09:30</em>';else m='היום ומחר <em>חופש</em>';$('hgB').innerHTML=m}
 function banners(){hdr();const t=key(today()),L=list(),d0=clamp(today()),k0=key(d0),items=[];
   const nk=L.find(k=>k>=k0);let off=add(d0,0);while(isW(key(off))&&off<Y1)off=add(off,1);
   if(isW(k0)){items.push({bg:'linear-gradient(135deg,#ff7a59,#ff4f8b)',sh:'rgba(255,79,139,.6)',tag:'החופש הבא',h:(key(off)===key(add(d0,1))?'כבר מחר':'יום '+DAY[off.getDay()]+', '+off.getDate()+'.'+(off.getMonth()+1)),p:'עוד קצת ואתם בחוץ',a:'sun',go:key(off)})}
@@ -735,6 +735,6 @@ $('gok').addEventListener('click',()=>{$('guide').hidden=true;try{localStorage.s
 $('guide').addEventListener('click',e=>{if(e.target.id==='guide')$('guide').hidden=true});
 }
 </script>
-<script>if("serviceWorker" in navigator)try{navigator.serviceWorker.register("sw.js")}catch(e){}</script>
+<script>if("serviceWorker" in navigator)try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}</script>
 </body>
 </html>
