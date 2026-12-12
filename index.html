@@ -128,6 +128,32 @@ body.wk .amb{background:radial-gradient(120% 60% at 50% -10%,rgba(40,50,140,.2),
 @keyframes spOut{to{opacity:0;transform:scale(1.06);visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.splash{display:none}}
 
+/* live scene background */
+.scene{position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none;transition:background 1.2s}
+.scene.s-night{background:linear-gradient(180deg,#05070d 0%,#0a1020 45%,#0b0d10 100%)}
+.scene.s-dawn{background:linear-gradient(180deg,#141c2e 0%,#2a2c3c 30%,#3a2e2c 48%,#0b0d10 85%)}
+.scene.s-day{background:linear-gradient(180deg,#14243d 0%,#1a2a40 35%,#121820 70%,#0b0d10 100%)}
+.scene.s-sunset{background:linear-gradient(180deg,#0f1424 0%,#2a1f33 28%,#4a2a22 44%,#1a1416 62%,#0b0d10 85%)}
+.scene.s-rain{background:linear-gradient(180deg,#151a22 0%,#1b2029 40%,#0e1116 100%)}
+.scene .sun{position:absolute;width:420px;height:420px;left:-140px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,.38),rgba(255,190,90,.12) 40%,transparent 68%);opacity:0;transition:opacity 1.2s}
+.scene.s-day .sun{opacity:1}.scene.s-dawn .sun{opacity:.7;top:40px;background:radial-gradient(circle,rgba(255,180,110,.4),rgba(255,120,60,.1) 45%,transparent 70%)}
+.scene.s-sunset .sun{opacity:.9;top:60px;left:-60px;background:radial-gradient(circle,rgba(255,140,70,.5),rgba(220,70,40,.14) 45%,transparent 70%)}
+.scene .moon{position:absolute;left:86px;top:-14px;width:46px;height:46px;opacity:0;transition:opacity 1.2s;filter:drop-shadow(0 0 22px rgba(230,226,210,.35))}
+.scene.s-night .moon{opacity:.9}
+.scene .hz{position:absolute;left:0;right:0;top:34%;height:200px;background:radial-gradient(60% 100% at 50% 0%,rgba(255,120,60,.18),transparent 70%);opacity:0;transition:opacity 1.2s}
+.scene.s-sunset .hz,.scene.s-dawn .hz{opacity:1}
+.scene .cl{position:absolute;height:38px;border-radius:40px;background:rgba(200,210,225,.1);filter:blur(3px);animation:sdrift 90s linear infinite;opacity:0;transition:opacity 1.2s}
+.scene .cl::before,.scene .cl::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.scene .cl::before{width:60px;height:60px;top:-28px;left:26px}.scene .cl::after{width:44px;height:44px;top:-18px;left:70px}
+.scene .c1{width:160px;top:150px;left:-200px}.scene .c2{width:120px;top:300px;left:-160px;animation-duration:120s;animation-delay:-50s}.scene .c3{width:140px;top:80px;left:-180px;animation-duration:150s;animation-delay:-100s}
+.scene.s-day .cl,.scene.s-dawn .cl,.scene.s-cloudy .cl{opacity:1}.scene.s-rain .cl{opacity:1;background:rgba(150,160,175,.14)}
+@keyframes sdrift{to{translate:calc(100vw + 400px) 0}}
+#scv{position:absolute;inset:0;width:100%;height:100%}
+.amb{display:none}
+body{background:transparent!important}
+html{background:#0b0d10}
+@media (prefers-reduced-motion:reduce){.scene .cl{animation:none}}
+
 /* vacation planner */
 .vac{margin-top:0}
 .vtabs{display:flex;gap:4px;padding:3px;border-radius:12px;background:var(--s2)}
@@ -179,7 +205,7 @@ body{background:#0b0d10}
 .tile{background:var(--s2)!important;color:var(--acc)!important}
 .grp,.box{background:var(--s1)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
 .clockbox{background:var(--s1)!important}
-.wx,.wx.day,.wx.rainy{background:linear-gradient(180deg,#151a22 0%,#11151b 100%)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
+.wx,.wx.wday,.wx.rainy{background:linear-gradient(180deg,#151a22 0%,#11151b 100%)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
 .wx #wxst{opacity:.35!important}
 .wxcard,.wear,.wx .wshift{background:rgba(255,255,255,.05)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
 .wxtabs button{background:rgba(255,255,255,.06)!important}.wxtabs button[aria-pressed=true]{background:var(--blue)!important}
@@ -208,7 +234,7 @@ body{background:#0b0d10}
 <path d="M128 92h104v30H128z" fill="#e6e1d6"/><path d="M134 98h92v18h-92z" fill="#3b2f2a"/><g fill="#8fb7d6"><rect x="137" y="100" width="18" height="13" rx="1"/><rect x="159" y="100" width="18" height="13" rx="1"/><rect x="181" y="100" width="18" height="13" rx="1"/><rect x="203" y="100" width="18" height="13" rx="1"/></g><path d="M124 88h112v6H124zM126 122h108v5H126z" fill="#cfc9bc"/>
 <path d="M180 88V30" stroke="#6b6b6b" stroke-width="3"/><g><rect x="181" y="28" width="70" height="46" fill="#fff" stroke="#d9dde3"/><rect x="181" y="33" width="70" height="6" fill="#0038b8"/><rect x="181" y="63" width="70" height="6" fill="#0038b8"/><g fill="none" stroke="#0038b8" stroke-width="2.5"><path d="M216 42l7 12h-14z"/><path d="M216 58l7-12h-14z"/></g></g>
 <path d="M234 92l14-8M126 92l-14-8" stroke="#6b6b6b" stroke-width="2.5"/><circle cx="250" cy="83" r="4" fill="#fff8d0"/><circle cx="110" cy="83" r="4" fill="#fff8d0"/></svg><div class="sw"><div class="si"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="26" fill="#0b1a33"/><circle cx="32" cy="32" r="26" fill="none" stroke="#4a8ee6" stroke-width="5" stroke-dasharray="120 200" stroke-linecap="round" transform="rotate(-90 32 32)"/><path d="M32 18v14l-10 4" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="32" cy="32" r="3.5" fill="#ffb800"/></svg></div><b>עובד או לא?</b><small>כלא עופר</small></div></div>
-<div class="amb" aria-hidden="true"></div><div class="tbar" id="bar" aria-hidden="true">עובד או לא? <span class="bs" id="bs"></span></div>
+<div class="scene s-night" id="scene" aria-hidden="true"><i class="sun"></i><svg class="moon" viewBox="0 0 100 100"><defs><radialGradient id="mg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f4f1e6"/><stop offset="1" stop-color="#c9c4b4"/></radialGradient><mask id="mm"><rect width="100" height="100" fill="#fff"/><circle id="mshadow" cx="50" cy="50" r="40" fill="#000"/></mask></defs><circle cx="50" cy="50" r="38" fill="url(#mg)" mask="url(#mm)"/></svg><i class="hz"></i><i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i><canvas id="scv"></canvas></div><div class="amb" aria-hidden="true"></div><div class="tbar" id="bar" aria-hidden="true">עובד או לא? <span class="bs" id="bs"></span></div>
 <div class="wrap" id="app">
 
 <style>
@@ -358,9 +384,9 @@ h1 span{display:block;font-size:17px;color:var(--t2);font-weight:500;letter-spac
 
 <style>
 .wx{position:relative;margin-top:16px;border-radius:28px;overflow:hidden;color:#fff;padding:16px 16px 16px;background:linear-gradient(180deg,#1b1d3a 0%,#2a2f5c 45%,#3a4479 100%);box-shadow:0 24px 50px -26px rgba(20,24,70,.8)}
-.wx.day{background:linear-gradient(180deg,#2f86d6 0%,#58a9e8 50%,#86c4ee 100%)}
+.wx.wday{background:linear-gradient(180deg,#2f86d6 0%,#58a9e8 50%,#86c4ee 100%)}
 .wx.rainy{background:linear-gradient(180deg,#3d4b63 0%,#56667f 50%,#6f7f97 100%)}
-.wxsky{position:absolute;inset:0;pointer-events:none}#wxst{width:100%;height:100%}.wx.day #wxst{opacity:0}
+.wxsky{position:absolute;inset:0;pointer-events:none}#wxst{width:100%;height:100%}.wx.wday #wxst{opacity:0}
 .wxtabs{position:relative;display:flex;gap:6px;justify-content:center}
 .wxtabs button{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:500;backdrop-filter:blur(10px)}
 .wxtabs button svg{width:14px;height:14px;fill:#fff}
@@ -523,6 +549,7 @@ function confetti(x,y,n){if(RM)return;const r=devicePixelRatio||1;cv.width=inner
   for(let i=0;i<(n||70);i++)parts.push({x,y,vx:(Math.random()-.5)*11,vy:-Math.random()*11-4,s:Math.random()*6+4,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.4,l:0});
   cancelAnimationFrame(raf);const st=()=>{cx.clearRect(0,0,innerWidth,innerHeight);parts.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});parts=parts.filter(p=>p.y<innerHeight+30&&p.l<160);if(parts.length)raf=requestAnimationFrame(st);else cx.clearRect(0,0,innerWidth,innerHeight)};st()}
 const fromEl=el=>{const b=el.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
+function hscroll(box,el,instant){const b=box.getBoundingClientRect(),r=el.getBoundingClientRect();box.scrollBy({left:(r.left+r.width/2)-(b.left+b.width/2),behavior:instant?'auto':'smooth'})}
 function tagEl(html,cls){const s=document.createElement('span');s.className='tag'+(cls?' '+cls:'');s.innerHTML=html;return s}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function go(d,quiet){
@@ -543,7 +570,7 @@ function go(d,quiet){
   $('swap').innerHTML=(k in OV?'ביטול ההחלפה<small>היום יחזור להיות יום עבודה</small>':'התחלפתי עם מישהו ביום הזה<small>היום יסומן אצלך כיום חופש</small>');$('swapr').hidden=!(k in OV)&&!WORK.has(k);
   if(!quiet&&!RM){const D=$('day');void D.offsetWidth;D.classList.add(dir);if(!w){const[a,b]=fromEl(D);confetti(a,b-40,60)}else{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}}
   strip.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));
-  const c=strip.querySelector('[data-k="'+k+'"]');if(c){c.classList.add('sel');c.scrollIntoView({inline:'center',block:'nearest',behavior:quiet||RM?'auto':'smooth'})}
+  const c=strip.querySelector('[data-k="'+k+'"]');if(c){c.classList.add('sel');hscroll(strip,c,quiet||RM)}
   if(d.getMonth()!==view.getMonth())view=new Date(2027,d.getMonth(),1);
   cal();share();
 }
@@ -661,14 +688,14 @@ rain:'<svg viewBox="0 0 32 32"><path d="M9 19h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3 2
 snow:'<svg viewBox="0 0 32 32"><path d="M9 18h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3 2.8A4.6 4.6 0 0 0 9 18z" fill="#fff"/><g fill="#fff"><circle cx="11" cy="23" r="1.6"/><circle cx="16" cy="26" r="1.6"/><circle cx="21" cy="23" r="1.6"/></g></svg>',
 storm:'<svg viewBox="0 0 32 32"><path d="M9 18h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3 2.8A4.6 4.6 0 0 0 9 18z" fill="#fff"/><path d="M17 18l-4 7h4l-2 5 6-8h-4l2-4z" fill="#ffd60a"/></svg>'};
 const icon=(c,isDay)=>{const i=WX(c)[1];return isDay===0?(i==='sun'?WI.moon:i==='pc'?WI.pcn:WI[i]):WI[i]};
-const wxGet=(la,lo)=>fetch('https://api.open-meteo.com/v1/forecast?latitude='+la+'&longitude='+lo+'&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FJerusalem&forecast_days=7').then(r=>{if(!r.ok)throw 0;return r.json()});
+const wxGet=(la,lo)=>fetch('https://api.open-meteo.com/v1/forecast?latitude='+la+'&longitude='+lo+'&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Asia%2FJerusalem&forecast_days=7').then(r=>{if(!r.ok)throw 0;return r.json()});
 let WXD={},wxSel='W';
 function wear(t,code,night){const r=['rain','storm'].includes(WX(code)[1]);let m;
   if(t<=5)m='קפוא בחוץ. מעיל כבד, כפפות וכובע';else if(t<=10)m='קר. מעיל חם וצעיף, לא לוותר';else if(t<=15)m='קריר. ג׳קט או סווטשירט וזה מסודר';else if(t<=20)m='נעים. שכבה דקה ליתר ביטחון';else if(t<=26)m='מושלם. חולצה קצרה ויוצאים';else if(t<=31)m='חם. בגדים קלים ובקבוק מים';else m='לוהט. מים, צל ולא להתאמץ';
   if(r)m+='. ומטרייה, יורד גשם';else if(night&&t<=18)m+='. בלילה עוד יתקרר';return m}
 function wearIcon(t,code){const r=['rain','storm'].includes(WX(code)[1]);return r?'<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0zM12 12v7a2 2 0 0 1-4 0"/></svg>':t<=15?'<svg viewBox="0 0 24 24"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 3l4 2 4-2 5 4-3 3-2-1v12H8V9l-2 1-3-3z"/></svg>'}
 function wxRender(){const d=WXD[wxSel];if(!d)return;const c=d.current,[t,i]=WX(c.weather_code);
-  $('wx').className='wx'+(i==='rain'||i==='storm'?' rainy':c.is_day?' day':'');
+  $('wx').className='wx'+(i==='rain'||i==='storm'?' rainy':c.is_day?' wday':'');
   $('wxLoc').textContent=wxSel==='W'?'כלא עופר':'המיקום שלי';$('wxT').textContent=Math.round(c.temperature_2m)+'°';$('wxC').textContent=t;
   $('wxHL').textContent='מקס׳: '+Math.round(d.daily.temperature_2m_max[0])+'°  מינ׳: '+Math.round(d.daily.temperature_2m_min[0])+'°';$('wxWear').innerHTML=wearIcon(c.temperature_2m,c.weather_code)+esc(wear(Math.round(c.temperature_2m),c.weather_code,!c.is_day));
   const nowH=new Date();nowH.setMinutes(0,0,0);const nk=key(nowH)+'T'+pad(nowH.getHours())+':00';let st=d.hourly.time.indexOf(nk);if(st<0)st=0;
@@ -683,7 +710,7 @@ function wxShift(d){const L=list(),now=new Date(),nk=L.find(k=>at(k)>now);if(!nk
   const t=Math.round(d.hourly.temperature_2m[idx]),[w]=WX(d.hourly.weather_code[idx]),pp=d.hourly.precipitation_probability[idx];
   $('wxShift').textContent='בבוקר המשמרת הבאה, 09:00 בעופר: '+t+'°, '+w+(pp>=30?' · '+pp+'% גשם':'')+'. '+wear(t,d.hourly.weather_code[idx],false)}
 let wxOk=true;
-wxGet(OFER[0],OFER[1]).then(d=>{wxPaint('W',d);wxShift(d);banners();go(cur,true)}).catch(()=>{wxOk=false;$('wxC').textContent='מזג האוויר זמין באתר: tinyurl.com/shoamb'});
+wxGet(OFER[0],OFER[1]).then(d=>{wxPaint('W',d);wxShift(d);banners();go(cur,true);sceneMode()}).catch(()=>{wxOk=false;$('wxC').textContent='מזג האוויר זמין באתר: tinyurl.com/shoamb'});
 $('wbI').innerHTML=WI.pc;$('wbadge').addEventListener('click',()=>$('wx').scrollIntoView({behavior:'smooth',block:'start'}));
 document.querySelector('.wxtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b||!wxOk)return;wxSel=b.dataset.w;document.querySelectorAll('.wxtabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   if(wxSel==='H'&&!WXD.H){$('wxC').textContent='מאתר מיקום…';$('wxT').textContent='—';$('wxLoc').textContent='המיקום שלי';
@@ -724,9 +751,33 @@ function banners(){hdr();const t=key(today()),L=list(),d0=clamp(today()),k0=key(
     else if(b.act==='vac'){$('vac').scrollIntoView({behavior:'smooth',block:'start'})}
     else if(b.act==='wx')$('wx').scrollIntoView({behavior:'smooth',block:'center'});
     else if(b.act==='invite')open('https://wa.me/?text='+encodeURIComponent('היי, יש אפליקציה קטנה שמראה מתי עובדים לפי הסידור של 2027. בוחרים משמרת וזהו: https://tinyurl.com/shoamb'),'_blank')};
-  bnI=0;clearInterval(bnTimer);if(!RM)bnTimer=setInterval(()=>{const tr=$('bnt'),cs=tr.children;if(!cs.length)return;bnI=(bnI+1)%cs.length;cs[bnI].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})},4200);}
+  bnI=0;clearInterval(bnTimer);if(!RM)bnTimer=setInterval(()=>{const tr=$('bnt'),cs=tr.children;if(!cs.length)return;const rb=tr.getBoundingClientRect();if(rb.bottom<0||rb.top>innerHeight||document.hidden)return;bnI=(bnI+1)%cs.length;hscroll(tr,cs[bnI],false)},4200);}
 $('bnt').addEventListener('scroll',()=>{const tr=$('bnt'),cs=[...tr.children];const mid=tr.getBoundingClientRect().left+tr.clientWidth/2;let bi=0,bd=1e9;cs.forEach((c,i)=>{const r=c.getBoundingClientRect(),dd=Math.abs(r.left+r.width/2-mid);if(dd<bd){bd=dd;bi=i}});bnI=bi;[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===bi))},{passive:true});
 $('bnt').addEventListener('pointerdown',()=>clearInterval(bnTimer));
+/* live scene: time of day + weather at Ofer */
+const SC={mode:'night',rain:false,snow:false,shoot:null};
+function moonPhase(d){const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14);return(((d-ref)/864e5)%syn+syn)%syn/syn}
+function setMoon(){const p=moonPhase(Date.now()),k=Math.cos(p*2*Math.PI),off=(p<.5?1:-1)*(1+k)*38,c=$('mshadow');c.setAttribute('cx',50-off);c.setAttribute('r',(p>.47&&p<.53)?0:40)}
+function sceneMode(){const now=new Date(),d=WXD.W;let rise=6.25,set=16.75;
+  if(d&&d.daily&&d.daily.sunrise){const sr=new Date(d.daily.sunrise[0]),ss=new Date(d.daily.sunset[0]);rise=sr.getHours()+sr.getMinutes()/60;set=ss.getHours()+ss.getMinutes()/60}
+  const h=now.getHours()+now.getMinutes()/60,m=h<rise-.75||h>set+.75?'night':h<rise+.75?'dawn':h>set-.75?'sunset':'day';
+  const code=d?d.current.weather_code:-1,ic=code>=0?WX(code)[1]:'';SC.rain=ic==='rain'||ic==='storm';SC.snow=ic==='snow';
+  $('scene').className='scene s-'+(SC.rain?'rain':m)+(['cloud','fog','pc'].includes(ic)?' s-cloudy':'');SC.mode=m;setMoon()}
+{const c=$('scv'),x=c.getContext('2d');let W=0,H=0,stars=[],drops=[],raf=0,last=0;
+  const size=()=>{const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+    stars=Array.from({length:Math.round(W*H/5200)},()=>({x:Math.random()*W,y:Math.random()*H*.7,r:Math.random()*1.2+.2,t:Math.random()*6}));
+    drops=Array.from({length:Math.round(W/3)},()=>({x:Math.random()*W,y:Math.random()*H,l:Math.random()*14+10,v:Math.random()*6+9}))};
+  size();addEventListener('resize',size);
+  const frame=t=>{raf=requestAnimationFrame(frame);if(t-last<33)return;last=t;x.clearRect(0,0,W,H);const sy=scrollY*.15;
+    if(!SC.rain&&SC.mode!=='day'){const a0=SC.mode==='night'?1:.35;x.fillStyle='#fff';for(const s of stars){x.globalAlpha=Math.max(0,a0*(.45+.55*Math.sin(t/900+s.t)));x.beginPath();x.arc(s.x,((s.y-sy)%H+H)%H,s.r,0,7);x.fill()}
+      if(SC.mode==='night'&&!SC.shoot&&Math.random()<.003)SC.shoot={x:Math.random()*W*.8+W*.2,y:Math.random()*H*.3,l:0};
+      if(SC.shoot){const s=SC.shoot;s.l+=14;x.globalAlpha=Math.max(0,1-s.l/260);x.strokeStyle='#fff';x.lineWidth=1.4;x.beginPath();x.moveTo(s.x-s.l,s.y+s.l*.45);x.lineTo(s.x-s.l+60,s.y+s.l*.45-27);x.stroke();if(s.l>260)SC.shoot=null}}
+    if(SC.rain||SC.snow){x.globalAlpha=SC.snow?.8:.35;x.strokeStyle='#b9c6d8';x.fillStyle='#fff';x.lineWidth=1.1;for(const d of drops){if(SC.snow){x.beginPath();x.arc(d.x,d.y,1.6,0,7);x.fill();d.y+=d.v*.18;d.x+=Math.sin(t/700+d.l)*.4}else{x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-2,d.y+d.l);x.stroke();d.y+=d.v;d.x-=.4}if(d.y>H){d.y=-20;d.x=Math.random()*W}}}
+    x.globalAlpha=1};
+  if(RM){requestAnimationFrame(t=>{frame(t+40);cancelAnimationFrame(raf)})}else raf=requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden&&!RM)raf=requestAnimationFrame(frame)})}
+sceneMode();setInterval(sceneMode,60000);
+
 addEventListener('scroll',()=>$('bar').classList.toggle('on',scrollY>90),{passive:true});
 setShift(SHIFT);if(!hasSel)$('ob').hidden=false;
 $('tmr').addEventListener('click',()=>go(add(today(),1)));
