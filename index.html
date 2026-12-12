@@ -85,7 +85,7 @@ body.wk .amb{background:radial-gradient(120% 60% at 50% -10%,rgba(40,50,140,.2),
 .hg b em{font-style:normal;background:linear-gradient(90deg,#0a8fe0,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .qa{display:flex;justify-content:space-between;gap:4px;margin-top:20px}
 .qa button{flex:1;display:grid;justify-items:center;gap:6px;border:0;background:none;font-size:13px;font-weight:500;color:var(--t1);padding:0}
-.qa button span{width:56px;height:56px;border-radius:20px;display:grid;place-items:center;background:var(--g);box-shadow:0 10px 20px -10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .3s var(--spring)}
+.qa button span{width:52px;height:52px;border-radius:20px;display:grid;place-items:center;background:var(--g);box-shadow:0 10px 20px -10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .3s var(--spring)}
 .qa button:active span{transform:scale(.88)}
 .qa svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* Wolt-style header, banners, splash */
@@ -128,6 +128,28 @@ body.wk .amb{background:radial-gradient(120% 60% at 50% -10%,rgba(40,50,140,.2),
 @keyframes spOut{to{opacity:0;transform:scale(1.06);visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.splash{display:none}}
 
+/* vacation planner */
+.vac{margin-top:0}
+.vtabs{display:flex;gap:4px;padding:3px;border-radius:12px;background:var(--s2)}
+.vtabs button{flex:1;height:38px;border:0;border-radius:9px;background:none;color:var(--t2);font-size:15px;font-weight:600}
+.vtabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.vp[hidden]{display:none}.vh{margin:12px 0 4px;font-size:14px;color:var(--t2)}
+.vo{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;text-align:start;color:var(--t1)}
+.vo:first-child{border-top:0}
+.vo .big{flex:none;width:56px;height:56px;border-radius:14px;background:var(--s2);display:grid;place-items:center;align-content:center;line-height:1}
+.vo .big b{font-size:24px;font-weight:700}.vo .big small{font-size:11px;color:var(--t2);margin-top:2px}
+.vo .vt{flex:1;min-width:0}.vo .vt b{display:block;font-size:16px;font-weight:600}.vo .vt small{display:block;font-size:14px;color:var(--t2)}
+.vo .eff{flex:none;font-size:13px;font-weight:600;color:var(--acc);padding:4px 10px;border-radius:999px;background:rgba(74,142,230,.14)}
+.vo.zero .eff{color:#7fd3a8;background:rgba(127,211,168,.12)}
+.vin{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.vin label{display:grid;gap:4px;font-size:13px;color:var(--t2)}
+.vin input{height:48px;border-radius:12px;border:1px solid var(--line);background:var(--s2);color:var(--t1);font:inherit;font-size:16px;padding:0 10px;color-scheme:dark}
+.vres{margin-top:12px}.vres:empty{display:none}
+.vsum{padding:14px;border-radius:14px;background:var(--s2)}
+.vsum b{font-size:18px}.vsum p{margin:6px 0 0;font-size:15px;color:var(--t2)}
+.vlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.vlist span{font-size:14px;padding:4px 10px;border-radius:999px;background:rgba(74,142,230,.16);color:#9cc2f2}
+.vbtn{margin-top:12px;width:100%;height:48px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.g button.rg{box-shadow:inset 0 0 0 2px var(--acc)!important}
 /* TACTICAL: dark graphite, one steel-blue accent */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d10;--s1:#14171c;--s2:#1d2128;--t1:#e8eaed;--t2:#9aa1ab;--t3:#646b75;--line:rgba(255,255,255,.07);--acc:#4a8ee6;--blue:#2f6fca}
 body{background:#0b0d10}
@@ -207,7 +229,7 @@ h1 span{display:block;font-size:17px;color:var(--t2);font-weight:500;letter-spac
 .seg button[aria-checked=true]{background:var(--s1);color:var(--t1);font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.04)}
 </style>
 <header class="sup"><button class="av" id="locbtn" aria-label="החלפת משמרת"><span id="avL">ב׳</span></button><div class="hg"><small id="hgS">כלא עופר</small><b id="hgB">עובד או לא?</b></div><button class="wbadge" id="wbadge" aria-label="מזג האוויר בכלא עופר"><span id="wbI"></span><b class="mono" id="wbT">—</b></button></header>
-<nav class="qa" aria-label="קיצורי דרך"><button data-q="today"><span style="--g:linear-gradient(140deg,#2bb3ff,#0066d6)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/></svg></span>היום</button><button data-q="tmr"><span style="--g:linear-gradient(140deg,#7b5cff,#4b2fd6)"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>מחר</button><button data-q="cal"><span style="--g:linear-gradient(140deg,#ff7a59,#ff4f8b)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>לוח</button><button data-q="wx"><span style="--g:linear-gradient(140deg,#0fb5ff,#00c2a8)"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.5 1.8A3.2 3.2 0 0 0 7 18z"/></svg></span>מזג אוויר</button><button data-q="help"><span style="--g:linear-gradient(140deg,#ffc83d,#ff9f1c)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></span>עזרה</button></nav>
+<nav class="qa" aria-label="קיצורי דרך"><button data-q="today"><span style="--g:linear-gradient(140deg,#2bb3ff,#0066d6)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/></svg></span>היום</button><button data-q="tmr"><span style="--g:linear-gradient(140deg,#7b5cff,#4b2fd6)"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>מחר</button><button data-q="vac"><span style="--g:x"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span>חופשה</button><button data-q="cal"><span style="--g:linear-gradient(140deg,#ff7a59,#ff4f8b)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>לוח</button><button data-q="wx"><span style="--g:linear-gradient(140deg,#0fb5ff,#00c2a8)"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.5 1.8A3.2 3.2 0 0 0 7 18z"/></svg></span>מזג אוויר</button><button data-q="help"><span style="--g:linear-gradient(140deg,#ffc83d,#ff9f1c)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></span>עזרה</button></nav>
 <button hidden id="help"></button>
 <p class="sub" id="sub" hidden></p>
 <div class="bn" id="bn" aria-label="עדכונים"><div class="bnt" id="bnt"></div><div class="dots" id="dots"></div></div>
@@ -286,6 +308,16 @@ h1 span{display:block;font-size:17px;color:var(--t2);font-weight:500;letter-spac
 .act.full{grid-column:1/-1}
 @media(hover:hover){.act:hover,.tbtn:hover{background:var(--s2)}}
 </style>
+<div class="sec">תכנון חופשה</div>
+<section class="box vac" id="vac" aria-label="תכנון חופשה">
+  <div class="vtabs"><button data-v="best" aria-pressed="true">הזדמנויות לחופשה</button><button data-v="pick" aria-pressed="false">בדיקת תאריכים</button></div>
+  <div class="vp" id="vpBest"><p class="vh">הכי הרבה ימים בבית, עם הכי מעט משמרות לסגור</p><div id="vList"></div></div>
+  <div class="vp" id="vpPick" hidden>
+    <p class="vh">בוחרים מתי רוצים לצאת ומתי לחזור, ורואים אילו משמרות צריך לסגור</p>
+    <div class="vin"><label>יציאה<input type="date" id="vFrom" min="2027-01-01" max="2027-12-31"></label><label>חזרה<input type="date" id="vTo" min="2027-01-01" max="2027-12-31"></label></div>
+    <div class="vres" id="vRes"></div>
+  </div>
+</section>
 <div class="sec">פעולות</div>
 <div class="grp" style="margin-top:0"><button class="row" id="swapr"><span class="tile" style="background:#ff9f0a"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span><span class="rt" id="swap"></span><svg class="i chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><a class="row" id="wa" target="_blank" rel="noopener"><span class="tile" style="background:#25d366"><svg class="i" viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg></span><span class="rt">שליחת הסידור שלי בוואטסאפ<small>הודעה מוכנה עם כל ימי העבודה בחודש</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></a><a class="row" id="ics"><span class="tile" style="background:#ff3b30"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="rt" id="icst"></span><svg class="i chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></a></div>
 
@@ -531,7 +563,7 @@ function cal(){
   const first=new Date(y,m,1).getDay(),len=new Date(y,m+1,0).getDate();
   let h=DL.map(x=>'<div class="h">'+x+'</div>').join('')+'<div></div>'.repeat(first);
   for(let i=1;i<=len;i++){const k=y+'-'+pad(m+1)+'-'+pad(i),w=isW(k);
-    h+='<button data-k="'+k+'" class="'+(w?'w ':'')+(hol(k)?'hl ':'')+(k in OV&&!OV[k]?'ov ':'')+(k===key(cur)?'sel ':'')+(k===t?'td':'')+'" aria-label="'+i+' ב'+MON[m]+(w?', עבודה':'')+'">'+i+'</button>'}
+    h+='<button data-k="'+k+'" class="'+(w?'w ':'')+(hol(k)?'hl ':'')+(k in OV&&!OV[k]?'ov ':'')+(RANGE&&k>=RANGE[0]&&k<=RANGE[1]?'rg ':'')+(k===key(cur)?'sel ':'')+(k===t?'td':'')+'" aria-label="'+i+' ב'+MON[m]+(w?', עבודה':'')+'">'+i+'</button>'}
   $('g').innerHTML=h;$('mp').disabled=m===0;$('mn').disabled=m===11;
   $('sml').textContent='כמה ימים עובדים ב'+MON[m];countUp($('sm'),list().filter(k=>k.slice(5,7)===pad(m+1)).length,'');
 }
@@ -540,6 +572,27 @@ $('mp').addEventListener('click',()=>{if(view.getMonth()>0){view=new Date(2027,v
 $('mn').addEventListener('click',()=>{if(view.getMonth()<11){view=new Date(2027,view.getMonth()+1,1);cal();share()}});
 
 function countUp(el,to,rest){if(RM){el.innerHTML=to+rest;return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/600);el.innerHTML=Math.round(to*(1-Math.pow(1-p,3)))+rest;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+/* vacation logic */
+let RANGE=null;
+function fmtD(d){return d.getDate()+'.'+(d.getMonth()+1)}
+function vacBest(){const t=clamp(today()),days=[];for(let d=new Date(t);d<=Y1;d=add(d,1))days.push(d);
+  const W=days.map(d=>isW(key(d))),cands=[];
+  for(const b of [0,1,2]){let l=0,c=0;for(let r=0;r<days.length;r++){if(W[r])c++;while(c>b){if(W[l])c--;l++}
+      const len=r-l+1;if(len>=4&&(r===days.length-1||(W[r+1]&&c===b)))cands.push({s:l,e:r,len,b:c})}}
+  const pick=[];for(const bb of [0,1,2]){const g=cands.filter(c=>c.b===bb);if(!g.length)continue;const mx=Math.max(...g.map(c=>c.len));let n=0;
+    for(const c of g.filter(c=>c.len>=mx-1).sort((x,y)=>y.len-x.len||x.s-y.s)){if(pick.some(p=>!(c.e<p.s||c.s>p.e)))continue;pick.push(c);if(++n>=3)break}}
+  pick.sort((a,b)=>a.s-b.s);
+  $('vList').innerHTML=pick.map(p=>{const a=days[p.s],z=days[p.e],ws=days.slice(p.s,p.e+1).filter(d=>isW(key(d)));
+    return '<button class="vo'+(p.b===0?' zero':'')+'" data-s="'+key(a)+'" data-e="'+key(z)+'"><span class="big"><b>'+p.len+'</b><small>ימים</small></span><span class="vt"><b>'+fmtD(a)+' – '+fmtD(z)+' · '+MON[a.getMonth()]+'</b><small>'+(p.b===0?'בלי לסגור אף משמרת':'סוגרים '+(p.b===1?'משמרת אחת':p.b+' משמרות')+': '+ws.map(fmtD).join(', '))+'</small></span><span class="eff">'+(p.b===0?'חינם':p.b+' ← '+p.len)+'</span></button>'}).join('')||'<p class="vh">אין חלונות מתאימים בהמשך השנה</p>';}
+function vacPick(){const f=$('vFrom').value,t=$('vTo').value;if(!f||!t){$('vRes').innerHTML='';RANGE=null;cal();return}
+  let a=parse(f),z=parse(t);if(z<a)[a,z]=[z,a];RANGE=[key(a),key(z)];
+  const ds=[];for(let d=new Date(a);d<=z;d=add(d,1))ds.push(d);const ws=ds.filter(d=>isW(key(d)));
+  const msg='שלום, מבקש/ת לצאת לחופשה בין '+fmtD(a)+' ל-'+fmtD(z)+' (משמרת '+SHIFT+'׳).\n'+(ws.length?'משמרות שייפלו בתקופה: '+ws.map(d=>'יום '+DAY[d.getDay()]+' '+fmtD(d)).join(', '):'אין משמרות בתקופה הזו')+'.\nתודה';
+  $('vRes').innerHTML='<div class="vsum"><b>'+ds.length+' ימים בבית · '+(ws.length?ws.length+(ws.length===1?' משמרת לסגור':' משמרות לסגור'):'בלי לסגור משמרות')+'</b><p>'+(ws.length?'צריך לבקש חופשה או להתחלף על המשמרות האלה:':'אפשר לצאת בלי לבקש חופשה')+'</p>'+(ws.length?'<div class="vlist">'+ws.map(d=>'<span>'+DL[d.getDay()]+' '+fmtD(d)+'</span>').join('')+'</div>':'')+'</div>'+(ws.length?'<a class="vbtn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg)+'">שליחת בקשת חופשה בוואטסאפ</a>':'');
+  view=new Date(2027,a.getMonth(),1);cal()}
+document.querySelector('.vtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;document.querySelectorAll('.vtabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('vpBest').hidden=b.dataset.v!=='best';$('vpPick').hidden=b.dataset.v!=='pick'});
+$('vList').addEventListener('click',e=>{const b=e.target.closest('.vo');if(!b)return;$('vFrom').value=b.dataset.s;$('vTo').value=b.dataset.e;document.querySelector('.vtabs button[data-v=pick]').click();vacPick();$('vac').scrollIntoView({behavior:'smooth',block:'start'})});
+$('vFrom').addEventListener('change',vacPick);$('vTo').addEventListener('change',vacPick);
 function stats(){const L=list(),t=key(today()),done=L.filter(k=>k<t).length;
   countUp($('sy'),done,' <small>מתוך '+L.length+'</small>');const nm=MIL.find(m=>m>done),last=[...MIL].reverse().find(m=>m<=done);
   $('mil').innerHTML=done>=L.length&&L.length?'<b>סיימתם את כל השנה. שאפו</b>':last?'עברתם <b>'+last+' משמרות</b>. היעד הבא: '+nm:'היעד הראשון: '+(nm||10)+' משמרות';
@@ -571,7 +624,7 @@ requestAnimationFrame(hands);
 const timer=setInterval(tick,1000);
 
 /* swap, share, calendar, travel */
-$('swapr').addEventListener('click',()=>{const k=key(cur);if(k in OV){delete OV[k];toast('ההחלפה בוטלה')}else if(WORK.has(k)){OV[k]=0;toast('סומן כהחלפה, היום הזה לא נספר')}else return;save();go(cur,false);stats();tick();hdr()});
+$('swapr').addEventListener('click',()=>{const k=key(cur);if(k in OV){delete OV[k];toast('ההחלפה בוטלה')}else if(WORK.has(k)){OV[k]=0;toast('סומן כהחלפה, היום הזה לא נספר')}else return;save();go(cur,false);stats();tick();hdr();vacBest();vacPick()});
 function share(){const m=view.getMonth(),L=list().filter(k=>k.slice(5,7)===pad(m+1)).map(parse);
   const dl=d=>'יום '+DAY[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1);
   const t=key(today()),nk=list().find(k=>k>=t);let txt;
@@ -590,7 +643,7 @@ $('tp').addEventListener('click',()=>{TRAV=Math.min(240,TRAV+5);save();tv();tick
 
 function setShift(v){SHIFT=v;WORK=SETS[v];loadOv();save();
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-checked',b.dataset.s===v?'true':'false'));
-  $('sub').textContent='סידור 2027 · משמרת '+v+'׳';banners();$('ics').href=icsName[v];$('icst').innerHTML='הכנסת כל המשמרות ליומן באייפון<small>כולל תזכורת ערב לפני ובבוקר</small>';
+  $('sub').textContent='סידור 2027 · משמרת '+v+'׳';try{vacBest();vacPick()}catch(_){}banners();$('ics').href=icsName[v];$('icst').innerHTML='הכנסת כל המשמרות ליומן באייפון<small>כולל תזכורת ערב לפני ובבוקר</small>';
   go(cur,true);stats();tick()}
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b&&b.dataset.s!==SHIFT){hasSel=true;setShift(b.dataset.s);toast('משמרת '+b.dataset.s+'׳ נבחרה')}});
 $('ob').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const first=!hasSel;hasSel=true;setShift(b.dataset.s);$('ob').hidden=true;if(!first){toast('משמרת '+b.dataset.s+'׳ נבחרה');return}let g=0;try{g=+localStorage.getItem('guideSeen')||0}catch(e){}if(!g)setTimeout(()=>{$('guide').hidden=false},350);else toast('משמרת '+b.dataset.s+'׳ נבחרה')});
@@ -645,7 +698,7 @@ document.querySelector('.qa').addEventListener('click',e=>{const b=e.target.clos
   else if(q==='tmr'){go(add(today(),1));$('day').scrollIntoView({behavior:'smooth',block:'center'})}
   else if(q==='cal')document.querySelector('.cal').scrollIntoView({behavior:'smooth',block:'start'});
   else if(q==='wx')$('wx').scrollIntoView({behavior:'smooth',block:'start'});
-  else if(q==='help')$('guide').hidden=false});
+  else if(q==='help')$('guide').hidden=false;else if(q==='vac')$('vac').scrollIntoView({behavior:'smooth',block:'start'})});
 const BA={cal:'<svg class="ba" viewBox="0 0 120 120"><rect x="18" y="26" width="84" height="76" rx="16" fill="#fff"/><rect x="18" y="26" width="84" height="24" rx="12" fill="#ff5a5f"/><rect x="18" y="38" width="84" height="12" fill="#ff5a5f"/><text x="60" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#1b2a4a" font-family="Rubik,system-ui">9:30</text></svg>',sun:'<svg class="ba" viewBox="0 0 120 120"><defs><radialGradient id="bs1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff6c4"/><stop offset=".5" stop-color="#ffd54a"/><stop offset="1" stop-color="#ff9f1c"/></radialGradient></defs><circle cx="66" cy="56" r="34" fill="url(#bs1)"/><ellipse cx="56" cy="44" rx="10" ry="6" fill="#fff" opacity=".6"/></svg>',share:'<svg class="ba" viewBox="0 0 120 120"><rect x="20" y="30" width="66" height="46" rx="18" fill="#fff"/><path d="M34 76l-6 14 18-14z" fill="#fff"/><rect x="48" y="52" width="58" height="40" rx="16" fill="#25d366"/><path d="M96 92l6 12-16-12z" fill="#25d366"/><circle cx="40" cy="53" r="4" fill="#25d366"/><circle cx="53" cy="53" r="4" fill="#25d366"/><circle cx="66" cy="53" r="4" fill="#25d366"/></svg>',cloud:'<svg class="ba" viewBox="0 0 120 120"><circle cx="78" cy="40" r="20" fill="#ffd54a"/><path d="M34 90h52a18 18 0 0 0 0-36 24 24 0 0 0-46 8A14 14 0 0 0 34 90z" fill="#fff"/><path d="M48 98l-4 10M64 98l-4 10M80 98l-4 10" stroke="#bfe6ff" stroke-width="5" stroke-linecap="round"/></svg>',star:'<svg class="ba" viewBox="0 0 120 120"><path d="M60 14l13 28 30 4-22 21 6 30-27-15-27 15 6-30-22-21 30-4z" fill="#ffd23f" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>'};
 let bnTimer,bnI=0;
 function hdr(){const hr=new Date().getHours(),g=hr<5?'לילה טוב':hr<12?'בוקר טוב':hr<17?'צהריים טובים':hr<22?'ערב טוב':'לילה טוב';
@@ -657,6 +710,7 @@ function banners(){hdr();const t=key(today()),L=list(),d0=clamp(today()),k0=key(
   const nk=L.find(k=>k>=k0);let off=add(d0,0);while(isW(key(off))&&off<Y1)off=add(off,1);
   if(isW(k0)){items.push({bg:'linear-gradient(135deg,#ff7a59,#ff4f8b)',sh:'rgba(255,79,139,.6)',tag:'החופש הבא',h:(key(off)===key(add(d0,1))?'כבר מחר':'יום '+DAY[off.getDay()]+', '+off.getDate()+'.'+(off.getMonth()+1)),p:'עוד קצת ואתם בחוץ',a:'sun',go:key(off)})}
   else if(nk){const n=parse(nk);items.push({bg:'linear-gradient(135deg,#2bb3ff,#0066d6)',sh:'rgba(0,102,214,.6)',tag:'המשמרת הבאה',h:'יום '+DAY[n.getDay()]+', '+n.getDate()+'.'+(n.getMonth()+1),p:'להיות שם ב-09:30',a:'cal',go:nk})}
+  {const vo=document.querySelector('.vo');if(vo){const b=vo.querySelector('.big b').textContent,eff=vo.querySelector('.eff').textContent;items.unshift({bg:'',sh:'',tag:'הזדמנות לחופשה',h:b+' ימים בבית',p:vo.querySelector('.vt b').textContent+' · '+(eff==='חינם'?'בלי לסגור משמרות':'סוגרים '+eff.split(' ')[0]),a:'star',act:'vac'})}}
   items.push({bg:'linear-gradient(135deg,#7b5cff,#4b2fd6)',sh:'rgba(75,47,214,.6)',tag:'חדש',h:'כל המשמרות ביומן',p:'בלחיצה אחת, עם תזכורות',a:'cal',act:'ics'});
   items.push({bg:'linear-gradient(135deg,#0fb5ff,#00c2a8)',sh:'rgba(0,160,170,.6)',tag:'מזג אוויר',h:$('wtW').textContent!=='—'?'עכשיו בעופר '+$('wtW').textContent:'מזג האוויר בעופר',p:WXD.W?wear(Math.round(WXD.W.current.temperature_2m),WXD.W.current.weather_code,!WXD.W.current.is_day).split('.')[0]:'זמין באתר המלא',a:'cloud',act:'wx'});
   const H=Object.keys(EV).map(m=>'2027-'+m).filter(k=>k>=k0&&EV[k.slice(5)].some(e=>e[0]==='j'&&!/ראש חודש|ערב/.test(e[1]))).sort()[0];
@@ -667,6 +721,7 @@ function banners(){hdr();const t=key(today()),L=list(),d0=clamp(today()),k0=key(
   $('bnt').onclick=e=>{const c=e.target.closest('.bc');if(!c)return;const b=items[+c.dataset.i];
     if(b.go){go(parse(b.go));$('day').scrollIntoView({behavior:'smooth',block:'center'})}
     else if(b.act==='ics')$('ics').click();
+    else if(b.act==='vac'){$('vac').scrollIntoView({behavior:'smooth',block:'start'})}
     else if(b.act==='wx')$('wx').scrollIntoView({behavior:'smooth',block:'center'});
     else if(b.act==='invite')open('https://wa.me/?text='+encodeURIComponent('היי, יש אפליקציה קטנה שמראה מתי עובדים לפי הסידור של 2027. בוחרים משמרת וזהו: https://tinyurl.com/shoamb'),'_blank')};
   bnI=0;clearInterval(bnTimer);if(!RM)bnTimer=setInterval(()=>{const tr=$('bnt'),cs=tr.children;if(!cs.length)return;bnI=(bnI+1)%cs.length;cs[bnI].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})},4200);}
