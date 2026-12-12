@@ -13,7 +13,7 @@
 <title>עובד או לא? – כלא עופר</title>
 <meta name="claude:search" content="בודק משמרות משמח לשנת 2027 לשלוש משמרות (א, ב, ג): בוחרים משמרת ויום ורואים אם זה יום עבודה, עם שעון אנלוגי וספירה לאחור עד 09:30, שעת יציאה מהבית, סימון החלפות, חגים ותאריך עברי ולוח חודשי. עיצוב שקט בגרפיט עם הדגשה ירוקה. Shift roster checker, duty calendar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: dry, dependable, a little warm
    IDEA: the duty roster and punch clock in the team room
@@ -57,6 +57,7 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .day .ln{font-size:19px!important;font-weight:500;opacity:.95!important}
 .day .art{width:170px!important;height:170px!important;inset-inline-end:-10px!important;bottom:-10px!important;filter:drop-shadow(0 18px 24px rgba(0,0,0,.28))}
 .day .ln,.day .nx,.day .tags,.day .hint{max-width:calc(100% - 120px)!important}
+.day .tag svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .day .tag{background:rgba(255,255,255,.16)!important;backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12);height:32px!important}
 .day .stamp2{background:rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:.75!important}
 /* liquid glass controls */
@@ -76,6 +77,21 @@ body.wk .amb{background:radial-gradient(120% 60% at 50% -10%,rgba(40,50,140,.2),
 .tbar .bs{font-weight:500;color:var(--acc);margin-inline-start:8px}
 @media (prefers-reduced-motion:reduce){.sky .cl{animation:none}}
 
+/* super-app header */
+.quick[hidden]{display:none!important}
+.sup{display:flex;align-items:center;gap:12px}
+.sup img{width:44px;height:44px;border-radius:14px;flex:none}
+.av{width:52px;height:52px;border-radius:50%;border:0;padding:3px;flex:none;background:conic-gradient(from 200deg,#00c2ff,#7b5cff,#ff4f8b,#ffc83d,#00c2ff);transition:transform .3s var(--spring)}
+.av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--bg);font-size:20px;font-weight:700;color:var(--t1);border:2px solid var(--bg)}
+.av:active{transform:scale(.9)}
+.hg{flex:1;min-width:0}.hg small{display:block;font-size:14px;color:var(--t2);font-weight:500}
+.hg b{display:block;font-size:22px;font-weight:700;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hg b em{font-style:normal;background:linear-gradient(90deg,#0a8fe0,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.qa{display:flex;justify-content:space-between;gap:4px;margin-top:20px}
+.qa button{flex:1;display:grid;justify-items:center;gap:6px;border:0;background:none;font-size:13px;font-weight:500;color:var(--t1);padding:0}
+.qa button span{width:56px;height:56px;border-radius:20px;display:grid;place-items:center;background:var(--g);box-shadow:0 10px 20px -10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .3s var(--spring)}
+.qa button:active span{transform:scale(.88)}
+.qa svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* Wolt-style header, banners, splash */
 .seg[hidden]{display:none!important}
 .wtop{display:flex;align-items:center;gap:10px}
@@ -137,7 +153,9 @@ h1 span{display:block;font-size:17px;color:var(--t2);font-weight:500;letter-spac
 .seg button{height:34px;min-width:60px;border-radius:9px;border:0;background:none;font-size:16px;font-weight:500;color:var(--t2);transition:background-color .15s var(--ease),color .15s var(--ease)}
 .seg button[aria-checked=true]{background:var(--s1);color:var(--t1);font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.04)}
 </style>
-<header class="wtop"><button class="loc" id="locbtn" aria-label="החלפת משמרת"><span class="pin"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="lt"><small>עובד או לא? · סידור 2027</small><b><span id="locs">כלא עופר · משמרת ב׳</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></b></span></button><button class="wbadge" id="wbadge" aria-label="מזג האוויר בכלא עופר"><span id="wbI"></span><b class="mono" id="wbT">—</b></button><button class="hbtn" id="help" aria-label="איך משתמשים">?</button></header>
+<header class="sup"><button class="av" id="locbtn" aria-label="החלפת משמרת"><span id="avL">ב׳</span></button><div class="hg"><small id="hgS">כלא עופר</small><b id="hgB">עובד או לא?</b></div><button class="wbadge" id="wbadge" aria-label="מזג האוויר בכלא עופר"><span id="wbI"></span><b class="mono" id="wbT">—</b></button></header>
+<nav class="qa" aria-label="קיצורי דרך"><button data-q="today"><span style="--g:linear-gradient(140deg,#2bb3ff,#0066d6)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/></svg></span>היום</button><button data-q="tmr"><span style="--g:linear-gradient(140deg,#7b5cff,#4b2fd6)"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>מחר</button><button data-q="cal"><span style="--g:linear-gradient(140deg,#ff7a59,#ff4f8b)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>לוח</button><button data-q="wx"><span style="--g:linear-gradient(140deg,#0fb5ff,#00c2a8)"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.5 1.8A3.2 3.2 0 0 0 7 18z"/></svg></span>מזג אוויר</button><button data-q="help"><span style="--g:linear-gradient(140deg,#ffc83d,#ff9f1c)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></span>עזרה</button></nav>
+<button hidden id="help"></button>
 <p class="sub" id="sub" hidden></p>
 <div class="bn" id="bn" aria-label="עדכונים"><div class="bnt" id="bnt"></div><div class="dots" id="dots"></div></div>
 <div class="seg" hidden role="radiogroup" aria-label="המשמרת שלי"><span>המשמרת שלי</span><button data-s="א" role="radio">א׳</button><button data-s="ב" role="radio">ב׳</button><button data-s="ג" role="radio">ג׳</button></div>
@@ -157,7 +175,7 @@ h1 span{display:block;font-size:17px;color:var(--t2);font-weight:500;letter-spac
 .chip.sel{background:var(--blue);color:#fff;transform:scale(1.06)}.chip.sel small{color:#fff!important;opacity:.8!important}.chip.sel i{background:#fff!important}.chip.sel.td b{color:#fff!important}.chip.sel small{color:var(--bg);opacity:.7}.chip.sel.w i{background:var(--bg)}.chip.sel.td b{color:var(--bg)}
 .chip.m{width:auto;padding:0 8px;background:none;border:0;font-size:13px;font-weight:500;color:var(--t3);scroll-snap-align:none}
 </style>
-<div class="quick"><button class="tbtn" id="tdy">מה עם היום?</button><button class="tbtn" id="tmr">ומה עם מחר?</button></div>
+<div class="quick" hidden><button class="tbtn" id="tdy">מה עם היום?</button><button class="tbtn" id="tmr">ומה עם מחר?</button></div>
 <div class="sec">או בוחרים יום אחר (גוללים לצדדים)</div>
 <div class="strip" id="strip" aria-label="בחירת יום"></div>
 
@@ -254,8 +272,35 @@ h1 span{display:block;font-size:17px;color:var(--t2);font-weight:500;letter-spac
 </section>
 
 <style>
-.wx{margin-top:16px}
-.wrow{display:flex;align-items:center;gap:12px;margin-top:12px;width:100%;border:0;background:none;padding:0;text-align:start;cursor:pointer}
+.wx{position:relative;margin-top:16px;border-radius:28px;overflow:hidden;color:#fff;padding:16px 16px 16px;background:linear-gradient(180deg,#1b1d3a 0%,#2a2f5c 45%,#3a4479 100%);box-shadow:0 24px 50px -26px rgba(20,24,70,.8)}
+.wx.day{background:linear-gradient(180deg,#2f86d6 0%,#58a9e8 50%,#86c4ee 100%)}
+.wx.rainy{background:linear-gradient(180deg,#3d4b63 0%,#56667f 50%,#6f7f97 100%)}
+.wxsky{position:absolute;inset:0;pointer-events:none}#wxst{width:100%;height:100%}.wx.day #wxst{opacity:0}
+.wxtabs{position:relative;display:flex;gap:6px;justify-content:center}
+.wxtabs button{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:500;backdrop-filter:blur(10px)}
+.wxtabs button svg{width:14px;height:14px;fill:#fff}
+.wxtabs button[aria-pressed=true]{background:rgba(255,255,255,.3)}
+.wxhead{position:relative;text-align:center;padding:16px 0 20px}
+.wxloc{font-size:28px;font-weight:400}
+.wxt{font-size:96px;font-weight:300;line-height:1;margin:4px 0 6px;padding-inline-start:28px;font-variant-numeric:tabular-nums}
+.wxc{font-size:19px;font-weight:500}.wxhl{font-size:18px;margin-top:2px}
+.wear{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:18px;text-align:start;background:rgba(255,255,255,.16);backdrop-filter:blur(12px);font-size:15px;font-weight:500;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}.wear:empty{display:none}.wear svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.wxcard{position:relative;margin-top:10px;border-radius:18px;padding:12px 14px;background:rgba(255,255,255,.1);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.wxct{font-size:13px;font-weight:500;opacity:.7;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.15)}
+.wxhr{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:10px}.wxhr::-webkit-scrollbar{display:none}
+.wxh{flex:none;width:56px;display:grid;justify-items:center;gap:6px;font-size:16px;font-weight:500}
+.wxh small{font-size:14px;font-weight:500}.wxh .pp{font-size:12px;color:#7fd0ff;font-weight:600;margin-top:-6px;min-height:14px}
+.wic2 svg{width:30px;height:30px}
+.wd{display:grid;grid-template-columns:60px 36px 40px minmax(0,1fr) 40px;align-items:center;gap:8px;padding:10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:17px;font-weight:500}
+.wd:first-child{border-top:0}
+.wd .mn{opacity:.55;text-align:center}.wd .mx{text-align:center}
+.wd .rg{position:relative;height:5px;border-radius:3px;background:rgba(0,0,0,.25)}
+.wd .rg i{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#68d6c8,#a4d56b,#f6c344)}
+.wd .dn{display:flex;flex-direction:column;line-height:1.15}.wd .dn .wtag{margin-top:3px;align-self:flex-start}
+.wtag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:#0a8fe0;color:#fff}
+.wd .ic{display:grid;justify-items:center}.wd .ic small{font-size:11px;color:#7fd0ff;font-weight:600}
+.wx .wshift{position:relative;background:rgba(255,255,255,.14);color:#fff;margin-top:10px}
+.wxold{display:flex;align-items:center;gap:12px;margin-top:12px;width:100%;border:0;background:none;padding:0;text-align:start;cursor:pointer}
 .wic{width:44px;height:44px;border-radius:12px;background:light-dark(#e3f4fc,#0b3346);color:var(--acc);display:grid;place-items:center;flex:none}
 .wic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .wt{flex:1}.wt b{display:block;font-weight:600;font-size:16px}.wt small{font-size:14px;color:var(--t2)}
@@ -269,11 +314,14 @@ h1 span{display:block;font-size:17px;color:var(--t2);font-weight:500;letter-spac
 .bar{height:4px;border-radius:2px;background:var(--s2);margin-top:12px;overflow:hidden;display:flex;justify-content:flex-start}
 .bar span{display:block;height:100%;background:var(--t1);border-radius:2px;transition:width .4s var(--ease)}
 </style>
-<section class="box wx" id="wx" aria-label="מזג אוויר">
-  <div class="lbl">מזג האוויר</div>
-  <div class="wrow" id="wxWork"><span class="wic" id="wiW"></span><div class="wt"><b>בכלא עופר</b><small id="wdW">טוען…</small></div><span class="wdeg mono" id="wtW">—</span></div>
-  <div class="wrow" id="wxHome"><span class="wic" id="wiH"></span><div class="wt"><b>איפה שאתם עכשיו</b><small id="wdH">לוחצים כדי לראות לפי המיקום שלכם</small></div><span class="wdeg mono" id="wtH"></span></div>
+<section class="wx" id="wx" aria-label="מזג אוויר">
+  <div class="wxsky"><canvas id="wxst"></canvas></div>
+  <div class="wxtabs"><button data-w="W" aria-pressed="true">כלא עופר</button><button data-w="H" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg>המיקום שלי</button></div>
+  <div class="wxhead"><div class="wxloc" id="wxLoc">כלא עופר</div><div class="wxt" id="wxT">—</div><div class="wxc" id="wxC">טוען…</div><div class="wxhl" id="wxHL"></div><div class="wear" id="wxWear"></div></div>
+  <div class="wxcard"><div class="wxct">תחזית לפי שעות</div><div class="wxhr" id="wxHr"></div></div>
+  <div class="wxcard"><div class="wxct">7 ימים · <span class="wtag">משמרת</span> = יום עבודה שלך</div><div id="wxDays"></div></div>
   <div class="wshift" id="wxShift"></div>
+  <span hidden id="wtW">—</span><span hidden id="wdW"></span><span hidden id="wiW"></span><span hidden id="wiH"></span><span hidden id="wtH"></span><span hidden id="wdH"></span><span hidden id="wxHome"></span>
 </section>
 <div class="nums"><div class="box num"><div class="lbl" id="sml"></div><b class="mono" id="sm">—</b></div><div class="box num"><div class="lbl">כמה משמרות כבר עשית השנה</div><b class="mono" id="sy">—</b><div class="pc" id="pc" aria-hidden="true"></div><div class="mil" id="mil"></div></div></div>
 
@@ -319,7 +367,7 @@ footer b{font-weight:500;color:var(--t2)}
 </style>
 <div class="ob" id="ob" hidden><div class="obc" role="dialog" aria-modal="true" aria-labelledby="obt"><h2 id="obt">באיזו משמרת אתם?</h2><p>לוחצים פעם אחת, והאתר זוכר. אם טעיתם, אפשר לשנות למעלה</p><div class="obb"><button data-s="א">משמרת א׳</button><button data-s="ב">משמרת ב׳</button><button data-s="ג">משמרת ג׳</button></div></div></div>
 <div class="ob" id="guide" hidden><div class="obc" role="dialog" aria-modal="true" aria-labelledby="gt"><h2 id="gt">איך משתמשים, ב-3 צעדים</h2>
-<ol class="steps"><li><b>הכרטיס הגדול</b> אומר אם עובדים. כחול כהה = עובד, תכלת = חופש</li><li><b>רוצים לבדוק יום אחר?</b> לוחצים על יום בשורת הימים או בלוח החודשי</li><li><b>שלא תשכחו:</b> לוחצים "הכנסת כל המשמרות ליומן", ובאייפון לוחצים "הוסף הכל"</li></ol>
+<ol class="steps"><li><b>הכרטיס הגדול</b> אומר אם עובדים. כחול כהה = עובד, תכלת = חופש</li><li><b>רוצים לבדוק יום אחר?</b> לוחצים על "היום" או "מחר" למעלה, או על יום בשורת הימים ובלוח</li><li><b>שלא תשכחו:</b> לוחצים "הכנסת כל המשמרות ליומן", ובאייפון לוחצים "הוסף הכל"</li></ol>
 <div class="obb"><button id="gok">הבנתי, יאללה</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -405,6 +453,7 @@ function go(d,quiet){
   
   evs(k).forEach(e=>T.appendChild(tagEl('<span class="dot"></span>'+esc(e[1]))));
   if(k in OV&&!OV[k])T.appendChild(tagEl(ic.swap+'החלפת משמרת'));
+  if(w&&WXD.W){const ix=WXD.W.hourly.time.indexOf(k+'T09:00');if(ix>=0){const tt=Math.round(WXD.W.hourly.temperature_2m[ix]);T.appendChild(tagEl(wearIcon(tt,WXD.W.hourly.weather_code[ix])+'09:00 בעופר: '+tt+'° · '+esc(wear(tt,WXD.W.hourly.weather_code[ix],false).split('.')[0])))}}
   const wk=['א','ב','ג'].filter(x=>SETS[x].has(k));if(wk.length)T.appendChild(tagEl(ic.users+'עובדת משמרת '+wk.map(x=>x+'׳').join(' ו-')));
   $('swap').innerHTML=(k in OV?'ביטול ההחלפה<small>היום יחזור להיות יום עבודה</small>':'התחלפתי עם מישהו ביום הזה<small>היום יסומן אצלך כיום חופש</small>');$('swapr').hidden=!(k in OV)&&!WORK.has(k);
   if(!quiet&&!RM){const D=$('day');void D.offsetWidth;D.classList.add(dir);if(!w){const[a,b]=fromEl(D);confetti(a,b-40,60)}else{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}}
@@ -469,7 +518,7 @@ requestAnimationFrame(hands);
 const timer=setInterval(tick,1000);
 
 /* swap, share, calendar, travel */
-$('swapr').addEventListener('click',()=>{const k=key(cur);if(k in OV){delete OV[k];toast('ההחלפה בוטלה')}else if(WORK.has(k)){OV[k]=0;toast('סומן כהחלפה, היום הזה לא נספר')}else return;save();go(cur,false);stats();tick()});
+$('swapr').addEventListener('click',()=>{const k=key(cur);if(k in OV){delete OV[k];toast('ההחלפה בוטלה')}else if(WORK.has(k)){OV[k]=0;toast('סומן כהחלפה, היום הזה לא נספר')}else return;save();go(cur,false);stats();tick();hdr()});
 function share(){const m=view.getMonth(),L=list().filter(k=>k.slice(5,7)===pad(m+1)).map(parse);
   const dl=d=>'יום '+DAY[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1);
   const t=key(today()),nk=list().find(k=>k>=t);let txt;
@@ -488,39 +537,75 @@ $('tp').addEventListener('click',()=>{TRAV=Math.min(240,TRAV+5);save();tv();tick
 
 function setShift(v){SHIFT=v;WORK=SETS[v];loadOv();save();
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-checked',b.dataset.s===v?'true':'false'));
-  $('sub').textContent='סידור 2027 · משמרת '+v+'׳';$('locs').textContent='כלא עופר · משמרת '+v+'׳';banners();$('ics').href=icsName[v];$('icst').innerHTML='הכנסת כל המשמרות ליומן באייפון<small>כולל תזכורת ערב לפני ובבוקר</small>';
+  $('sub').textContent='סידור 2027 · משמרת '+v+'׳';banners();$('ics').href=icsName[v];$('icst').innerHTML='הכנסת כל המשמרות ליומן באייפון<small>כולל תזכורת ערב לפני ובבוקר</small>';
   go(cur,true);stats();tick()}
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b&&b.dataset.s!==SHIFT){hasSel=true;setShift(b.dataset.s);toast('משמרת '+b.dataset.s+'׳ נבחרה')}});
 $('ob').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const first=!hasSel;hasSel=true;setShift(b.dataset.s);$('ob').hidden=true;if(!first){toast('משמרת '+b.dataset.s+'׳ נבחרה');return}let g=0;try{g=+localStorage.getItem('guideSeen')||0}catch(e){}if(!g)setTimeout(()=>{$('guide').hidden=false},350);else toast('משמרת '+b.dataset.s+'׳ נבחרה')});
 {const c=$('stars'),x=c.getContext('2d');const draw=()=>{const r=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;c.width=W*r;c.height=H*r;x.scale(r,r);for(let i=0;i<70;i++){const a=Math.random();x.fillStyle='rgba(255,255,255,'+(a*.8+.1)+')';x.beginPath();x.arc(Math.random()*W,Math.random()*H*.75,a*1.3+.2,0,7);x.fill()}};new ResizeObserver(()=>{x.setTransform(1,0,0,1,0,0);draw()}).observe(c)}
-/* weather (Open-Meteo, no key) */
+/* weather (Open-Meteo), Apple Weather style */
 const OFER=[31.884,35.185];
-const WX=c=>c===0?['שמיים בהירים','sun']:c<=2?['מעונן חלקית','pc']:c===3?['מעונן','cloud']:c<=48?['ערפל','fog']:c<=57?['טפטוף','rain']:c<=67?['גשם','rain']:c<=77?['שלג','snow']:c<=82?['ממטרים','rain']:['סופת רעמים','storm'];
-const WI={sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',pc:'<svg viewBox="0 0 24 24"><path d="M12 3v1.5M5.6 5.6l1 1M3 12h1.5M17.4 5.6l-1 1"/><path d="M8.5 11a4 4 0 0 1 7.5-1"/><path d="M7 20h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.5A3.3 3.3 0 0 0 7 20z"/></svg>',cloud:'<svg viewBox="0 0 24 24"><path d="M7 19h10a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 2A3.5 3.5 0 0 0 7 19z"/></svg>',fog:'<svg viewBox="0 0 24 24"><path d="M4 9h16M3 13h18M5 17h14"/></svg>',rain:'<svg viewBox="0 0 24 24"><path d="M7 15h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.5 1.8A3.2 3.2 0 0 0 7 15z"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/></svg>',snow:'<svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>',storm:'<svg viewBox="0 0 24 24"><path d="M7 15h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.5 1.8A3.2 3.2 0 0 0 7 15z"/><path d="m12 13-2 4h4l-2 4"/></svg>'};
-const wxGet=(la,lo)=>fetch('https://api.open-meteo.com/v1/forecast?latitude='+la+'&longitude='+lo+'&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code,precipitation_probability&timezone=Asia%2FJerusalem&forecast_days=7').then(r=>{if(!r.ok)throw 0;return r.json()});
-function wxPaint(sfx,d){const c=d.current.weather_code,[t,i]=WX(c);if(sfx==='W'){$('wbI').innerHTML=WI[i];$('wbT').textContent=Math.round(d.current.temperature_2m)+'°';const hr=new Date().getHours();$('wbadge').className='wbadge'+(i==='rain'||i==='storm'?' rain':(hr<6||hr>=18)?' night':'')}$('wi'+sfx).innerHTML=WI[i];$('wt'+sfx).textContent=Math.round(d.current.temperature_2m)+'°';$('wd'+sfx).textContent=t}
+const WX=c=>c===0?['בהיר','sun']:c<=2?['מעונן חלקית','pc']:c===3?['מעונן','cloud']:c<=48?['ערפל','fog']:c<=57?['טפטוף','rain']:c<=67?['גשם','rain']:c<=77?['שלג','snow']:c<=82?['ממטרים','rain']:['סופת רעמים','storm'];
+const WI={sun:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="6.5" fill="#ffd60a"/><g stroke="#ffd60a" stroke-width="2.4" stroke-linecap="round"><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1"/></g></svg>',
+moon:'<svg viewBox="0 0 32 32"><path d="M20 5a11 11 0 1 0 7 19A12 12 0 0 1 20 5z" fill="#fff"/><path d="M24 5l1 2.2 2.2 1-2.2 1L24 11.4l-1-2.2-2.2-1 2.2-1zM28 13l.6 1.3 1.3.6-1.3.6L28 16.8l-.6-1.3-1.3-.6 1.3-.6z" fill="#fff"/></svg>',
+pc:'<svg viewBox="0 0 32 32"><circle cx="12" cy="11" r="5.5" fill="#ffd60a"/><path d="M10 26h14a5.5 5.5 0 0 0 0-11 7.5 7.5 0 0 0-14.3 2.6A4.3 4.3 0 0 0 10 26z" fill="#fff"/></svg>',
+pcn:'<svg viewBox="0 0 32 32"><path d="M13 4a8 8 0 1 0 6 13A8.6 8.6 0 0 1 13 4z" fill="#fff" opacity=".9"/><path d="M10 27h14a5.5 5.5 0 0 0 0-11 7.5 7.5 0 0 0-14.3 2.6A4.3 4.3 0 0 0 10 27z" fill="#fff"/></svg>',
+cloud:'<svg viewBox="0 0 32 32"><path d="M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3 2.8A4.6 4.6 0 0 0 9 24z" fill="#fff"/></svg>',
+fog:'<svg viewBox="0 0 32 32"><path d="M9 18h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3 2.8A4.6 4.6 0 0 0 9 18z" fill="#fff"/><path d="M6 22h20M8 26h16" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/></svg>',
+rain:'<svg viewBox="0 0 32 32"><path d="M9 19h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3 2.8A4.6 4.6 0 0 0 9 19z" fill="#fff"/><path d="M11 22l-1.5 3.5M16 22l-1.5 3.5M21 22l-1.5 3.5" stroke="#4fc3ff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+snow:'<svg viewBox="0 0 32 32"><path d="M9 18h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3 2.8A4.6 4.6 0 0 0 9 18z" fill="#fff"/><g fill="#fff"><circle cx="11" cy="23" r="1.6"/><circle cx="16" cy="26" r="1.6"/><circle cx="21" cy="23" r="1.6"/></g></svg>',
+storm:'<svg viewBox="0 0 32 32"><path d="M9 18h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3 2.8A4.6 4.6 0 0 0 9 18z" fill="#fff"/><path d="M17 18l-4 7h4l-2 5 6-8h-4l2-4z" fill="#ffd60a"/></svg>'};
+const icon=(c,isDay)=>{const i=WX(c)[1];return isDay===0?(i==='sun'?WI.moon:i==='pc'?WI.pcn:WI[i]):WI[i]};
+const wxGet=(la,lo)=>fetch('https://api.open-meteo.com/v1/forecast?latitude='+la+'&longitude='+lo+'&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FJerusalem&forecast_days=7').then(r=>{if(!r.ok)throw 0;return r.json()});
+let WXD={},wxSel='W';
+function wear(t,code,night){const r=['rain','storm'].includes(WX(code)[1]);let m;
+  if(t<=5)m='קפוא בחוץ. מעיל כבד, כפפות וכובע';else if(t<=10)m='קר. מעיל חם וצעיף, לא לוותר';else if(t<=15)m='קריר. ג׳קט או סווטשירט וזה מסודר';else if(t<=20)m='נעים. שכבה דקה ליתר ביטחון';else if(t<=26)m='מושלם. חולצה קצרה ויוצאים';else if(t<=31)m='חם. בגדים קלים ובקבוק מים';else m='לוהט. מים, צל ולא להתאמץ';
+  if(r)m+='. ומטרייה, יורד גשם';else if(night&&t<=18)m+='. בלילה עוד יתקרר';return m}
+function wearIcon(t,code){const r=['rain','storm'].includes(WX(code)[1]);return r?'<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0zM12 12v7a2 2 0 0 1-4 0"/></svg>':t<=15?'<svg viewBox="0 0 24 24"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 3l4 2 4-2 5 4-3 3-2-1v12H8V9l-2 1-3-3z"/></svg>'}
+function wxRender(){const d=WXD[wxSel];if(!d)return;const c=d.current,[t,i]=WX(c.weather_code);
+  $('wx').className='wx'+(i==='rain'||i==='storm'?' rainy':c.is_day?' day':'');
+  $('wxLoc').textContent=wxSel==='W'?'כלא עופר':'המיקום שלי';$('wxT').textContent=Math.round(c.temperature_2m)+'°';$('wxC').textContent=t;
+  $('wxHL').textContent='מקס׳: '+Math.round(d.daily.temperature_2m_max[0])+'°  מינ׳: '+Math.round(d.daily.temperature_2m_min[0])+'°';$('wxWear').innerHTML=wearIcon(c.temperature_2m,c.weather_code)+esc(wear(Math.round(c.temperature_2m),c.weather_code,!c.is_day));
+  const nowH=new Date();nowH.setMinutes(0,0,0);const nk=key(nowH)+'T'+pad(nowH.getHours())+':00';let st=d.hourly.time.indexOf(nk);if(st<0)st=0;
+  let h='';for(let j=st;j<st+24&&j<d.hourly.time.length;j++){const pp=d.hourly.precipitation_probability[j];h+='<div class="wxh"><small>'+(j===st?'כעת':d.hourly.time[j].slice(11,13))+'</small><span class="wic2">'+icon(d.hourly.weather_code[j],d.hourly.is_day[j])+'</span><span class="pp">'+(pp>=30?pp+'%':'')+'</span><b>'+Math.round(d.hourly.temperature_2m[j])+'°</b></div>'}
+  $('wxHr').innerHTML=h;
+  const mn=Math.min(...d.daily.temperature_2m_min),mx=Math.max(...d.daily.temperature_2m_max),sp=Math.max(1,mx-mn);
+  $('wxDays').innerHTML=d.daily.time.map((dk,j)=>{const dd=parse(dk),a=d.daily.temperature_2m_min[j],b=d.daily.temperature_2m_max[j],pp=d.daily.precipitation_probability_max[j];
+    return '<div class="wd"><span class="dn">'+(j===0?'היום':'יום '+DL[dd.getDay()])+(isW(dk)?'<span class="wtag">משמרת</span>':'')+'</span><span class="ic">'+WI[WX(d.daily.weather_code[j])[1]].replace('viewBox','width="28" height="28" viewBox')+(pp>=30?'<small>'+pp+'%</small>':'')+'</span><span class="mn">'+Math.round(a)+'°</span><span class="rg"><i style="right:'+((a-mn)/sp*100)+'%;left:'+(100-(b-mn)/sp*100)+'%"></i></span><span class="mx">'+Math.round(b)+'°</span></div>'}).join('')}
+function wxPaint(sfx,d){WXD[sfx]=d;const c=d.current,[t,i]=WX(c.weather_code);if(sfx==='W'){$('wbI').innerHTML=icon(c.weather_code,c.is_day);$('wbT').textContent=Math.round(c.temperature_2m)+'°';$('wtW').textContent=Math.round(c.temperature_2m)+'°';$('wdW').textContent=t;$('wbadge').className='wbadge'+(i==='rain'||i==='storm'?' rain':c.is_day?'':' night')}wxRender()}
 function wxShift(d){const L=list(),now=new Date(),nk=L.find(k=>at(k)>now);if(!nk){$('wxShift').textContent='';return}
-  const idx=d.hourly.time.indexOf(nk+'T09:00');if(idx<0){$('wxShift').textContent='התחזית לבוקר המשמרת הבאה תופיע כשהיא תהיה פחות משבוע קדימה';return}
+  const idx=d.hourly.time.indexOf(nk+'T09:00');if(idx<0){$('wxShift').textContent='תחזית לבוקר המשמרת הבאה תופיע כשהיא תהיה פחות משבוע קדימה';return}
   const t=Math.round(d.hourly.temperature_2m[idx]),[w]=WX(d.hourly.weather_code[idx]),pp=d.hourly.precipitation_probability[idx];
-  const tip=pp>=50?'כדאי לקחת מעיל גשם':t<=10?'קר בבוקר, כדאי להתלבש חם':t>=30?'חם, לא לשכוח מים':'מזג אוויר נוח';
-  $('wxShift').textContent='בבוקר המשמרת הבאה בכלא: '+t+'°, '+w+(pp?' · '+pp+'% גשם':'')+'. '+tip}
+  $('wxShift').textContent='בבוקר המשמרת הבאה, 09:00 בעופר: '+t+'°, '+w+(pp>=30?' · '+pp+'% גשם':'')+'. '+wear(t,d.hourly.weather_code[idx],false)}
 let wxOk=true;
-wxGet(OFER[0],OFER[1]).then(d=>{wxPaint('W',d);wxShift(d);banners()}).catch(()=>{wxOk=false;$('wdW').textContent='מזג האוויר זמין באתר: tinyurl.com/shoamb';$('wdH').textContent='';$('wxHome').style.cursor='default'});
-$('wiW').innerHTML=WI.pc;$('wbI').innerHTML=WI.pc;$('wbadge').addEventListener('click',()=>$('wx').scrollIntoView({behavior:'smooth',block:'center'}));$('wiH').innerHTML='<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
-$('wxHome').addEventListener('click',()=>{if(!wxOk||!navigator.geolocation)return;$('wdH').textContent='מאתר מיקום…';
-  navigator.geolocation.getCurrentPosition(p=>{wxGet(p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2)).then(d=>wxPaint('H',d)).catch(()=>{$('wdH').textContent='לא הצלחנו לטעון'})},()=>{$('wdH').textContent='צריך לאשר גישה למיקום בדפדפן'},{maximumAge:600000,timeout:10000})});
-
+wxGet(OFER[0],OFER[1]).then(d=>{wxPaint('W',d);wxShift(d);banners();go(cur,true)}).catch(()=>{wxOk=false;$('wxC').textContent='מזג האוויר זמין באתר: tinyurl.com/shoamb'});
+$('wbI').innerHTML=WI.pc;$('wbadge').addEventListener('click',()=>$('wx').scrollIntoView({behavior:'smooth',block:'start'}));
+document.querySelector('.wxtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b||!wxOk)return;wxSel=b.dataset.w;document.querySelectorAll('.wxtabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(wxSel==='H'&&!WXD.H){$('wxC').textContent='מאתר מיקום…';$('wxT').textContent='—';$('wxLoc').textContent='המיקום שלי';
+    if(!navigator.geolocation){$('wxC').textContent='המכשיר לא תומך במיקום';return}
+    navigator.geolocation.getCurrentPosition(p=>{wxGet(p.coords.latitude.toFixed(2),p.coords.longitude.toFixed(2)).then(d=>wxPaint('H',d)).catch(()=>{$('wxC').textContent='לא הצלחנו לטעון'})},()=>{$('wxC').textContent='צריך לאשר גישה למיקום בדפדפן'},{maximumAge:600000,timeout:10000})}else wxRender()});
+{const c=$('wxst'),x=c.getContext('2d');new ResizeObserver(()=>{const r=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);for(let i=0;i<90;i++){const a=Math.random();x.fillStyle='rgba(255,255,255,'+(a*.7+.1)+')';x.beginPath();x.arc(Math.random()*W,Math.random()*H*.5,a*1.1+.2,0,7);x.fill()}}).observe(c)}
 /* splash once per session */
 try{if(sessionStorage.getItem('spl'))$('splash').remove();else{sessionStorage.setItem('spl','1');setTimeout(()=>{const e=$('splash');e&&e.remove()},1700)}}catch(e){setTimeout(()=>{const e=$('splash');e&&e.remove()},1700)}
 $('locbtn').addEventListener('click',()=>{$('ob').hidden=false});
+document.querySelector('.qa').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const q=b.dataset.q;try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
+  if(q==='today'){go(today());$('day').scrollIntoView({behavior:'smooth',block:'center'})}
+  else if(q==='tmr'){go(add(today(),1));$('day').scrollIntoView({behavior:'smooth',block:'center'})}
+  else if(q==='cal')document.querySelector('.cal').scrollIntoView({behavior:'smooth',block:'start'});
+  else if(q==='wx')$('wx').scrollIntoView({behavior:'smooth',block:'start'});
+  else if(q==='help')$('guide').hidden=false});
 const BA={cal:'<svg class="ba" viewBox="0 0 120 120"><rect x="18" y="26" width="84" height="76" rx="16" fill="#fff"/><rect x="18" y="26" width="84" height="24" rx="12" fill="#ff5a5f"/><rect x="18" y="38" width="84" height="12" fill="#ff5a5f"/><text x="60" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#1b2a4a" font-family="Rubik,system-ui">9:30</text></svg>',sun:'<svg class="ba" viewBox="0 0 120 120"><defs><radialGradient id="bs1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff6c4"/><stop offset=".5" stop-color="#ffd54a"/><stop offset="1" stop-color="#ff9f1c"/></radialGradient></defs><circle cx="66" cy="56" r="34" fill="url(#bs1)"/><ellipse cx="56" cy="44" rx="10" ry="6" fill="#fff" opacity=".6"/></svg>',share:'<svg class="ba" viewBox="0 0 120 120"><rect x="20" y="30" width="66" height="46" rx="18" fill="#fff"/><path d="M34 76l-6 14 18-14z" fill="#fff"/><rect x="48" y="52" width="58" height="40" rx="16" fill="#25d366"/><path d="M96 92l6 12-16-12z" fill="#25d366"/><circle cx="40" cy="53" r="4" fill="#25d366"/><circle cx="53" cy="53" r="4" fill="#25d366"/><circle cx="66" cy="53" r="4" fill="#25d366"/></svg>',cloud:'<svg class="ba" viewBox="0 0 120 120"><circle cx="78" cy="40" r="20" fill="#ffd54a"/><path d="M34 90h52a18 18 0 0 0 0-36 24 24 0 0 0-46 8A14 14 0 0 0 34 90z" fill="#fff"/><path d="M48 98l-4 10M64 98l-4 10M80 98l-4 10" stroke="#bfe6ff" stroke-width="5" stroke-linecap="round"/></svg>',star:'<svg class="ba" viewBox="0 0 120 120"><path d="M60 14l13 28 30 4-22 21 6 30-27-15-27 15 6-30-22-21 30-4z" fill="#ffd23f" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>'};
 let bnTimer,bnI=0;
-function banners(){const t=key(today()),L=list(),d0=clamp(today()),k0=key(d0),items=[];
+function hdr(){const hr=new Date().getHours(),g=hr<5?'לילה טוב':hr<12?'בוקר טוב':hr<17?'צהריים טובים':hr<22?'ערב טוב':'לילה טוב';
+  const wd=WXD.W;$('hgS').innerHTML=g+(wd?' · <bdi>'+Math.round(wd.current.temperature_2m)+'°</bdi> בעופר':' · כלא עופר');$('avL').textContent=SHIFT+'׳';const t=today(),k=key(t),tm=key(add(t,1)),now=new Date();let m;
+  if(t<Y0){const f=list()[0];m=f?'המשמרת הראשונה: <em>'+parse(f).getDate()+'.'+(parse(f).getMonth()+1)+'</em>':'הסידור מתחיל ב-2027'}
+  else if(isW(k))m=now<at(k)?'היום משמרת · <em>09:30</em>':'במשמרת עכשיו. <em>כוח</em>';
+  else if(isW(tm))m='היום חופש · מחר <em>09:30</em>';else m='היום ומחר <em>חופש</em>';$('hgB').innerHTML=m}
+function banners(){hdr();const t=key(today()),L=list(),d0=clamp(today()),k0=key(d0),items=[];
   const nk=L.find(k=>k>=k0);let off=add(d0,0);while(isW(key(off))&&off<Y1)off=add(off,1);
   if(isW(k0)){items.push({bg:'linear-gradient(135deg,#ff7a59,#ff4f8b)',sh:'rgba(255,79,139,.6)',tag:'החופש הבא',h:(key(off)===key(add(d0,1))?'כבר מחר':'יום '+DAY[off.getDay()]+', '+off.getDate()+'.'+(off.getMonth()+1)),p:'עוד קצת ואתם בחוץ',a:'sun',go:key(off)})}
   else if(nk){const n=parse(nk);items.push({bg:'linear-gradient(135deg,#2bb3ff,#0066d6)',sh:'rgba(0,102,214,.6)',tag:'המשמרת הבאה',h:'יום '+DAY[n.getDay()]+', '+n.getDate()+'.'+(n.getMonth()+1),p:'להיות שם ב-09:30',a:'cal',go:nk})}
   items.push({bg:'linear-gradient(135deg,#7b5cff,#4b2fd6)',sh:'rgba(75,47,214,.6)',tag:'חדש',h:'כל המשמרות ביומן',p:'בלחיצה אחת, עם תזכורות',a:'cal',act:'ics'});
-  items.push({bg:'linear-gradient(135deg,#0fb5ff,#00c2a8)',sh:'rgba(0,160,170,.6)',tag:'מזג אוויר',h:$('wtW').textContent!=='—'?'עכשיו בעופר '+$('wtW').textContent:'מזג האוויר בעופר',p:$('wdW').textContent.includes('tinyurl')?'זמין באתר המלא':$('wdW').textContent,a:'cloud',act:'wx'});
+  items.push({bg:'linear-gradient(135deg,#0fb5ff,#00c2a8)',sh:'rgba(0,160,170,.6)',tag:'מזג אוויר',h:$('wtW').textContent!=='—'?'עכשיו בעופר '+$('wtW').textContent:'מזג האוויר בעופר',p:WXD.W?wear(Math.round(WXD.W.current.temperature_2m),WXD.W.current.weather_code,!WXD.W.current.is_day).split('.')[0]:'זמין באתר המלא',a:'cloud',act:'wx'});
   const H=Object.keys(EV).map(m=>'2027-'+m).filter(k=>k>=k0&&EV[k.slice(5)].some(e=>e[0]==='j'&&!/ראש חודש|ערב/.test(e[1]))).sort()[0];
   if(H){const n=Math.round((parse(H)-d0)/864e5),nm=EV[H.slice(5)].find(e=>e[0]==='j')[1];items.push({bg:'linear-gradient(135deg,#ffc83d,#ff9f1c)',sh:'rgba(255,159,28,.6)',tag:'בקרוב',h:nm+(n===0?' היום':' בעוד '+n+' ימים'),p:isW(H)?'ואתם במשמרת. כבוד':'ואתם בחופש',a:'star',go:H})}
   items.push({bg:'linear-gradient(135deg,#25d366,#0a9b5a)',sh:'rgba(10,155,90,.6)',tag:'לצוות',h:'שלחו לחבר מהמשמרת',p:'שגם הוא יידע מתי עובדים',a:'share',act:'invite'});
