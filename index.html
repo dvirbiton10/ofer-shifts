@@ -272,6 +272,9 @@ h1 span{display:block;font-size:17px;color:var(--t2);font-weight:500;letter-spac
 <style>
 .strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
+.strip{position:relative;perspective:640px;scroll-snap-type:x mandatory}
+.strip .chip{transform-origin:50% 50%;will-change:transform,opacity;transition:none!important}
+.strip .chip.m{will-change:auto}
 .chip{flex:none;scroll-snap-align:center;width:54px;height:74px;border-radius:16px;border:0;background:var(--s1);box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;transition:background-color .15s var(--ease),color .15s var(--ease)}
 .chip small{font-size:12px;color:var(--t3)}
 .chip b{font-size:18px;font-weight:500}
@@ -540,7 +543,20 @@ for(let d=new Date(Y0);d<=Y1;d=add(d,1)){
   h+='<button class="chip" data-k="'+key(d)+'"><small>'+DL[d.getDay()]+'</small><b class="mono">'+d.getDate()+'</b><i></i></button>';
 }
 strip.innerHTML=h;
-strip.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)go(parse(b.dataset.k))});
+strip.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){userScroll=false;clearTimeout(settle);go(parse(b.dataset.k))}});
+/* barrel: chips rotate on a cylinder; the centered day is selected */
+let CH=[],CC=[],barRaf=0,barIdx=-1,fromStrip=false,settle=0,userScroll=false;
+function barMeasure(){CH=[...strip.querySelectorAll('.chip[data-k]')];CC=CH.map(c=>c.offsetLeft+c.offsetWidth/2)}
+function barPaint(){barRaf=0;if(!CH.length)barMeasure();const cw=strip.clientWidth,left=strip.scrollLeft,mid=left+cw/2,half=cw/2;
+  let best=-1,bd=1e9;for(let i=0;i<CH.length;i++){const d=(CC[i]-mid)/half,ad=Math.abs(d);if(ad<bd){bd=ad;best=i}
+    if(ad>1.35){if(CH[i]._b){CH[i].style.transform='';CH[i].style.opacity='';CH[i]._b=0}continue}
+    CH[i]._b=1;if(RM)continue;CH[i].style.transform='rotateY('+(-d*58)+'deg) translateZ('+(-ad*ad*26)+'px) scale('+(1-ad*.16)+')';CH[i].style.opacity=String(1-Math.min(ad,1)*.55)}
+  if(userScroll&&best!==barIdx){barIdx=best;try{navigator.vibrate&&navigator.vibrate(3)}catch(_){}}
+  clearTimeout(settle);if(userScroll)settle=setTimeout(()=>{userScroll=false;const c=CH[best];if(c&&c.dataset.k!==key(cur)){fromStrip=true;go(parse(c.dataset.k));fromStrip=false}},160)}
+strip.addEventListener('scroll',()=>{if(!barRaf)barRaf=requestAnimationFrame(barPaint)},{passive:true});
+['pointerdown','touchstart','wheel'].forEach(ev=>strip.addEventListener(ev,()=>{userScroll=true},{passive:true}));
+addEventListener('resize',()=>{barMeasure();barPaint()});
+requestAnimationFrame(()=>{barMeasure();barPaint()});
 function paint(){const t=key(today());strip.querySelectorAll('.chip[data-k]').forEach(c=>{const k=c.dataset.k;c.classList.toggle('w',isW(k));c.classList.toggle('hl',!!hol(k));c.classList.toggle('ov',k in OV&&!OV[k]);c.classList.toggle('td',k===t)})}
 
 const ART_O='<defs><radialGradient id="sun3" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff6c4"/><stop offset=".45" stop-color="#ffd54a"/><stop offset="1" stop-color="#ff9f1c"/></radialGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ec4ff"/><stop offset="1" stop-color="#0057a8"/></linearGradient><radialGradient id="ball" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe7ee"/></radialGradient></defs><path d="M0 120c22-14 44-14 66 0s44 14 66 0 28-10 28-10v50H0z" fill="url(#sea)"/><path d="M0 138c22-10 44-10 66 0s44 10 66 0 28-8 28-8v30H0z" fill="#004a90" opacity=".7"/><circle cx="48" cy="104" r="20" fill="url(#ball)"/><path d="M48 84a20 20 0 0 1 0 40c8-10 8-30 0-40z" fill="#ff5a5f"/><path d="M30 96c12 5 24 5 36 0" stroke="#ffc83d" stroke-width="5" fill="none"/><ellipse cx="41" cy="96" rx="6" ry="3.5" fill="#fff" opacity=".8"/>';
@@ -557,7 +573,7 @@ function confetti(x,y,n){if(RM)return;const r=devicePixelRatio||1;cv.width=inner
   for(let i=0;i<(n||70);i++)parts.push({x,y,vx:(Math.random()-.5)*11,vy:-Math.random()*11-4,s:Math.random()*6+4,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.4,l:0});
   cancelAnimationFrame(raf);const st=()=>{cx.clearRect(0,0,innerWidth,innerHeight);parts.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});parts=parts.filter(p=>p.y<innerHeight+30&&p.l<160);if(parts.length)raf=requestAnimationFrame(st);else cx.clearRect(0,0,innerWidth,innerHeight)};st()}
 const fromEl=el=>{const b=el.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
-function hscroll(box,el,instant){const b=box.getBoundingClientRect(),r=el.getBoundingClientRect();box.scrollBy({left:(r.left+r.width/2)-(b.left+b.width/2),behavior:instant?'auto':'smooth'})}
+function hscroll(box,el,instant){if(box===strip){userScroll=false;clearTimeout(settle)}const b=box.getBoundingClientRect(),r=el.getBoundingClientRect();box.scrollBy({left:(r.left+r.width/2)-(b.left+b.width/2),behavior:instant?'auto':'smooth'})}
 function tagEl(html,cls){const s=document.createElement('span');s.className='tag'+(cls?' '+cls:'');s.innerHTML=html;return s}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function go(d,quiet){
@@ -578,7 +594,7 @@ function go(d,quiet){
   $('swap').innerHTML=(k in OV?'ביטול ההחלפה<small>היום יחזור להיות יום עבודה</small>':'התחלפתי עם מישהו ביום הזה<small>היום יסומן אצלך כיום חופש</small>');$('swapr').hidden=!(k in OV)&&!WORK.has(k);
   if(!quiet&&!RM){const D=$('day');void D.offsetWidth;D.classList.add(dir);if(!w){const[a,b]=fromEl(D);confetti(a,b-40,60)}else{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}}
   strip.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));
-  const c=strip.querySelector('[data-k="'+k+'"]');if(c){c.classList.add('sel');hscroll(strip,c,quiet||RM)}
+  const c=strip.querySelector('[data-k="'+k+'"]');if(c){c.classList.add('sel');if(!fromStrip)hscroll(strip,c,quiet||RM)}
   if(d.getMonth()!==view.getMonth())view=new Date(2027,d.getMonth(),1);
   cal();share();
 }
@@ -586,8 +602,13 @@ function go(d,quiet){
 /* swipe + keys */
 let sx=null;const dayEl=$('day');let sw=0;try{sw=+localStorage.getItem('swiped')||0}catch(e){}
 if(sw>=2)$('hint').hidden=true;
-dayEl.addEventListener('pointerdown',e=>{sx=e.clientX});
-dayEl.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>45){go(add(cur,dx>0?1:-1));sw++;try{localStorage.setItem('swiped',sw)}catch(e){}if(sw>=2)$('hint').hidden=true}});
+let sy0=0,drag=false;
+dayEl.addEventListener('pointerdown',e=>{if(e.target.closest('#stmp'))return;sx=e.clientX;sy0=e.clientY;drag=false;dayEl.style.transition='none'});
+dayEl.addEventListener('pointermove',e=>{if(sx===null)return;const dx=e.clientX-sx;if(!drag&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-sy0))drag=true;if(!drag||RM)return;
+  const k=Math.max(-1,Math.min(1,dx/innerWidth));dayEl.style.transform='perspective(900px) translateX('+dx*.55+'px) rotateY('+(k*18)+'deg) scale('+(1-Math.abs(k)*.05)+')';dayEl.style.opacity=1-Math.abs(k)*.35});
+const endDrag=e=>{if(sx===null)return;const dx=(e.clientX??sx)-sx;sx=null;dayEl.style.transition='transform .45s cubic-bezier(.2,.9,.25,1.15),opacity .3s';dayEl.style.transform='';dayEl.style.opacity='';
+  if(drag&&Math.abs(dx)>50){go(add(cur,dx>0?1:-1));try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}sw++;try{localStorage.setItem('swiped',sw)}catch(_){}if(sw>=2)$('hint').hidden=true}drag=false};
+dayEl.addEventListener('pointerup',endDrag);dayEl.addEventListener('pointercancel',endDrag);
 document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(add(cur,1));if(e.key==='ArrowRight')go(add(cur,-1))});
 $('tdy').addEventListener('click',()=>go(today()));
 $('stmp').style.pointerEvents='auto';$('stmp').addEventListener('click',e=>{e.stopPropagation();const s=$('stmp');s.style.animation='none';void s.offsetWidth;s.style.animation='stamp .4s cubic-bezier(.3,1.4,.5,1) both';try{navigator.vibrate&&navigator.vibrate([10,30,10])}catch(e){}toast(pick(['נוכחות נרשמה. עכשיו רק לשרוד עד הסוף','החתמת. השאר עליכם','09:30 על השעון, אגדה'],new Date()))});
