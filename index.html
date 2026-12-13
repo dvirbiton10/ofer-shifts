@@ -756,7 +756,7 @@ async function wallpaper(){const W=1179,H=2556,c=document.createElement('canvas'
   leg(a=>{x.setLineDash([6,5]);x.strokeStyle='#ff9f0a';x.lineWidth=3;rr(a-36,ly-22,36,36,9);x.stroke();x.setLineDash([])},'החלפה');
   leg(a=>{x.fillStyle='#ff9f0a';x.beginPath();x.arc(a-18,ly-4,8,0,7);x.fill()},'הערה');
   return c}
-$('wp').addEventListener('click',async()=>{toast('מכינים תמונה…');const c=await wallpaper();const name='lockscreen-'+pad(view.getMonth()+1)+'-2027.png';
+$('wp').addEventListener('click',async()=>{if(inFrame){toast('התמונה למסך הנעילה עובדת מהקישור tinyurl.com/shoamb');return}toast('מכינים תמונה…');const c=await wallpaper();const name='lockscreen-'+pad(view.getMonth()+1)+'-2027.png';
   c.toBlob(async b=>{if(!b){toast('לא הצלחנו ליצור תמונה');return}const f=new File([b],name,{type:'image/png'});
     try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});toast('"שמירת תמונה", ואז בהגדרות: רקע חדש');return}}catch(e){if(e&&e.name==='AbortError')return}
     const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('התמונה ירדה. בהגדרות: רקע חדש')},'image/png')});
