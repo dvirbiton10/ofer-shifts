@@ -356,7 +356,7 @@ h1 span{display:block;font-size:17px;color:var(--t2);font-weight:500;letter-spac
   </div>
 </section>
 <div class="sec">פעולות</div>
-<div class="grp" style="margin-top:0"><button class="row" id="swapr"><span class="tile" style="background:#ff9f0a"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span><span class="rt" id="swap"></span><svg class="i chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><a class="row" id="wa" target="_blank" rel="noopener"><span class="tile" style="background:#25d366"><svg class="i" viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg></span><span class="rt">שליחת הסידור שלי בוואטסאפ<small>הודעה מוכנה עם כל ימי העבודה בחודש</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></a><a class="row" id="ics"><span class="tile" style="background:#ff3b30"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="rt" id="icst"></span><svg class="i chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></a></div>
+<div class="grp" style="margin-top:0"><button class="row" id="swapr"><span class="tile" style="background:#ff9f0a"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span><span class="rt" id="swap"></span><svg class="i chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><a class="row" id="wa" target="_blank" rel="noopener"><span class="tile" style="background:#25d366"><svg class="i" viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg></span><span class="rt">שליחת הסידור שלי בוואטסאפ<small>הודעה מוכנה עם כל ימי העבודה בחודש</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></a><a class="row" id="icsub"><span class="tile" style="background:#ff3b30"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><span class="rt">יומן שמתעדכן לבד<small>מתעדכן מעצמו אם הסידור משתנה</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></a><a class="row" id="ics"><span class="tile" style="background:#ff3b30"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="rt" id="icst"></span><svg class="i chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></a><button class="row" id="bk"><span class="tile" style="background:#5e5ce6"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span><span class="rt">גיבוי ההחלפות שלי<small>קישור לשחזור בטלפון חדש</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button></div>
 
 <style>
 .clockbox{margin-top:16px;background:#1c1c1e;color:#f5f5f7}.clockbox .lbl,.clockbox .dd,.clockbox .nd{color:#a1a1a8}.clockbox .leave{color:#a1a1a8;border-color:rgba(255,255,255,.1)}.clockbox .leave b{color:#fff}.clockbox .stp button{background:#2c2c2e;color:#fff;border:0}.clockbox .now{color:#4a8ee6}
@@ -591,6 +591,7 @@ function go(d,quiet){
   if(k in OV&&!OV[k])T.appendChild(tagEl(ic.swap+'החלפת משמרת'));
   if(w&&WXD.W){const ix=WXD.W.hourly.time.indexOf(k+'T09:00');if(ix>=0){const tt=Math.round(WXD.W.hourly.temperature_2m[ix]);T.appendChild(tagEl(wearIcon(tt,WXD.W.hourly.weather_code[ix])+'09:00 בעופר: '+tt+'° · '+esc(wear(tt,WXD.W.hourly.weather_code[ix],false).split('.')[0])))}}
   const wk=['א','ב','ג'].filter(x=>SETS[x].has(k));if(wk.length)T.appendChild(tagEl(ic.users+'עובדת משמרת '+wk.map(x=>x+'׳').join(' ו-')));
+  if(w){const fr=['א','ב','ג'].filter(x=>x!==SHIFT&&!SETS[x].has(k));T.appendChild(tagEl(ic.swap+(fr.length?'פנויים להחלפה: '+fr.map(x=>x+'׳').join(' או '):'כל המשמרות עובדות היום')))}
   $('swap').innerHTML=(k in OV?'ביטול ההחלפה<small>היום יחזור להיות יום עבודה</small>':'התחלפתי עם מישהו ביום הזה<small>היום יסומן אצלך כיום חופש</small>');$('swapr').hidden=!(k in OV)&&!WORK.has(k);
   if(!quiet&&!RM){const D=$('day');void D.offsetWidth;D.classList.add(dir);if(!w){const[a,b]=fromEl(D);confetti(a,b-40,60)}else{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}}
   strip.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));
@@ -693,13 +694,25 @@ function share(){const m=view.getMonth(),L=list().filter(k=>k.slice(5,7)===pad(m
 const icsName={א:'shift-a.ics',ב:'shift-b.ics',ג:'shift-c.ics'};
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 $('ics').addEventListener('click',e=>{if(inFrame){e.preventDefault();toast('הוספה ליומן עובדת מהקישור tinyurl.com/shoamb')}else toast('ביומן לוחצים "הוסף הכל"')});
+const subUrl=window.subUrl=()=>'webcal://'+location.host+location.pathname.replace(/[^/]*$/,'')+icsName[SHIFT];
+$('icsub').addEventListener('click',e=>{e.preventDefault();if(inFrame||!/^https?:$/.test(location.protocol)){toast('יומן מתעדכן עובד מהקישור tinyurl.com/shoamb');return}location.href=subUrl();setTimeout(()=>toast('באייפון: "הירשם" ואז "הוסף". רוצים תזכורות? בהגדרות היומן לבטל את "הסר התראות"'),400)});
+$('bk').addEventListener('click',async()=>{const ks=Object.keys(OV).filter(k=>!OV[k]&&k.startsWith('2027-')).sort();if(!ks.length){toast('עוד לא סימנת החלפות');return}
+  const u=location.origin+location.pathname+'#ov='+SHIFT+':'+ks.map(k=>k.slice(5,7)+k.slice(8)).join('.');const msg='הגיבוי של ההחלפות שלי ('+ks.length+'). לפתוח את הקישור בטלפון החדש:\n'+u;
+  try{if(navigator.share){await navigator.share({text:msg});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(u);toast('הקישור הועתק. שמרו אותו בצ׳אט עם עצמכם')}catch(e){open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}});
+function restoreOv(){const m=/#ov=([אבג]):([\d.]+)/.exec(decodeURIComponent(location.hash));if(!m)return;if(hasSel===false){const ob=$('ob');if(ob)ob.hidden=true}const sh=m[1],ks=m[2].split('.').filter(x=>/^\d{4}$/.test(x)).map(x=>'2027-'+x.slice(0,2)+'-'+x.slice(2)).filter(k=>SETS[sh].has(k));
+  const kk=sh==='ב'?'shiftOv':'shiftOv_'+sh;let o={};try{o=JSON.parse(localStorage.getItem(kk)||'{}')||{}}catch(e){}let n=0;ks.forEach(k=>{if(!(k in o)){o[k]=0;n++}});
+  try{localStorage.setItem(kk,JSON.stringify(o))}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  if(sh!==SHIFT&&typeof setShift==='function'){try{localStorage.setItem('shiftSel',sh)}catch(e){}hasSel=true;setShift(sh);const ob=$('ob');if(ob)ob.hidden=true}else{loadOv();go(cur,true);stats()}
+  setTimeout(()=>toast(n?(n===1?'החלפה אחת שוחזרה':n+' החלפות שוחזרו')+' במשמרת '+sh+'׳':'ההחלפות כבר שמורות אצלך'),700)}
+setTimeout(restoreOv,300);
 const tv=()=>{$('tv').textContent=TRAV<60?TRAV+' דק׳':Math.floor(TRAV/60)+':'+pad(TRAV%60)+' ש׳'};
 $('tm').addEventListener('click',()=>{TRAV=Math.max(0,TRAV-5);save();tv();tick()});
 $('tp').addEventListener('click',()=>{TRAV=Math.min(240,TRAV+5);save();tv();tick()});tv();
 
 function setShift(v){SHIFT=v;WORK=SETS[v];loadOv();save();
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-checked',b.dataset.s===v?'true':'false'));
-  $('sub').textContent='סידור 2027 · משמרת '+v+'׳';try{vacBest();vacPick()}catch(_){}banners();$('ics').href=icsName[v];$('icst').innerHTML='הכנסת כל המשמרות ליומן באייפון<small>כולל תזכורת ערב לפני ובבוקר</small>';
+  $('sub').textContent='סידור 2027 · משמרת '+v+'׳';try{vacBest();vacPick()}catch(_){}banners();$('ics').href=icsName[v];$('icst').innerHTML='הורדה חד־פעמית ליומן<small>עם תזכורות ערב לפני ובבוקר</small>';
   go(cur,true);stats();tick()}
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b&&b.dataset.s!==SHIFT){hasSel=true;setShift(b.dataset.s);toast('משמרת '+b.dataset.s+'׳ נבחרה')}});
 $('ob').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const first=!hasSel;hasSel=true;setShift(b.dataset.s);$('ob').hidden=true;if(!first){toast('משמרת '+b.dataset.s+'׳ נבחרה');return}let g=0;try{g=+localStorage.getItem('guideSeen')||0}catch(e){}if(!g)setTimeout(()=>{$('guide').hidden=false},350);else toast('משמרת '+b.dataset.s+'׳ נבחרה')});
